@@ -1,0 +1,292 @@
+.navbar {
+  /* background: black; */
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 50;
+}
+
+.navbar-container {
+  width: 100%;
+  padding: 0 1.5rem;
+  height: 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.25rem;
+  font-weight: bold;
+  text-decoration: none;
+  flex: 1;
+}
+
+.logo-icon {
+  position: relative;
+  font-size: 1.875rem;
+  color: #16a34a;
+  display: flex;
+  align-items: center;
+}
+
+.leaf-icon {
+  position: absolute;
+  top: -0.25rem;
+  right: -0.25rem;
+  font-size: 0.875rem;
+  color: #4ade80;
+  animation: pulse 2s infinite;
+}
+
+.logo-text {
+  margin-left: 0.5rem;
+}
+
+.logo-highlight {
+  color: #16a34a;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.5rem;
+  flex: 2;
+  justify-content: center;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  text-decoration: none;
+  /* color: white; */
+  font-weight: 500;
+  transition: all 0.3s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+
+.nav-item:hover {
+  background: #6fdba8;
+  color: #0d6efd;
+}
+
+.nav-item.active {
+  background: #0d6efd; 
+  color: white;
+}
+
+.nav-icon {
+  margin-right: 0.5rem;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.profile-dropdown {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.profile-btn {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.profile-icon {
+  background-color: #dcfce7;
+  color: #16a34a;
+  border-radius: 9999px;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-name {
+  margin-left: 0.5rem;
+  margin-right: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.popup-menu {
+  position: absolute;
+  top: 85px;
+  right: -45px;
+  background-color: #1a1a1a;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 200px;
+  z-index: 10;
+}
+
+.popup-header {
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.popup-name,
+.popup-email {
+  font-size: 14px;
+  color: #555;
+}
+
+.popup-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  margin: 5px 0;
+  font-size: 14px;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.popup-item:hover {
+  background-color: #f5f5f5;
+}
+
+.popup-icon {
+  margin-right: 8px;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.5;
+  }
+}
+
+
+.popup-item.logout {
+  color: red;
+}
+
+.popup-item.logout:hover {
+  background-color: red;
+  color: #ddd;
+}
+.nav-icon {
+  color: #4CAF50;
+  transition: color 0.3s ease;
+}
+
+.nav-item.active .nav-icon {
+  color: #FF5722;
+}
+
+.profile-icon {
+  color: #2196F3;
+}
+
+.popup-icon {
+  color: #2196F3;
+}
+
+.popup-icon.logout-icon {
+  color: #F44336;
+}
+
+.nav-item:hover .nav-icon,
+.profile-btn:hover .profile-icon,
+.popup-item:hover .popup-icon {
+  color: #FFC107;
+}
+.nav-profile-pic {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid white;
+}.navbar {
+  background-color: #000; 
+  color: #f0f0f0; 
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar .logo,
+.navbar .logo-text {
+  color: #ffffff;
+}
+
+.navbar .logo-highlight {
+  color: #00ff99;
+}
+
+.nav-links .nav-item {
+  color: #f0f0f0;
+  margin: 0 1rem;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links .nav-item:hover {
+  color: #fff;
+}
+
+.nav-links .nav-item.active {
+  color: #00ff99;
+  font-weight: 600;
+}
+
+.nav-icon {
+  margin-right: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.profile-btn {
+  background: none;
+  border: none;
+  color: #f0f0f0;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.profile-name {
+  margin-left: 0.5rem;
+  font-weight: 500;
+}
+
+
+
+.logout {
+  background: none;
+  border: none;
+  color: #ff4d4f;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.logout-icon {
+  color: #ff4d4f;
+}
+
+

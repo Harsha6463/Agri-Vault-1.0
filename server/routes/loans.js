@@ -20,7 +20,10 @@ router.post("/:id/repay", [auth, checkRole(["farmer"])], (req, res) => loanContr
 router.get("/:id/schedule", auth, (req, res) => loanController.getRepaymentSchedule(req, res));
 
 
+
 router.get("/pending-investments", [auth, checkRole(["admin"])], (req, res) => loanController.getPendingInvestments(req, res));
+
+// router.get("/:id/reminder-amount", auth, (req, res) =>loanController. getRepaymentReminder(req, res));
 router.post("/verify-investment", [auth, checkRole(["admin"])], (req, res) => loanController.verifyInvestment(req, res));
 router.post("/credit-investment", [auth, checkRole(["admin"])], (req, res) => loanController.creditInvestment(req, res));
 

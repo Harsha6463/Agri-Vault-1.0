@@ -170,30 +170,42 @@ async repayLoan(req, res) {
     }
 
     const dueDate = new Date(unpaidPayment.dueDate);
-    const overdueDays = Math.max(0, Math.floor((today - dueDate) / (1000 * 60 * 60 * 24)));
-
     const baseAmount = unpaidPayment.amount;
+
+    const overdueDays = Math.max(0, Math.floor((today - dueDate) / (1000 * 60 * 60 * 24)));
+    const daysEarly = Math.max(0, Math.floor((dueDate - today) / (1000 * 60 * 60 * 24)));
+
     let overdueAmount = 0;
+    let earlyPaymentDiscount = 0;
 
     if (overdueDays > 0) {
       const penaltyBlocks = Math.ceil(baseAmount / 10000);
       overdueAmount = penaltyBlocks * 20 * overdueDays;
     }
 
-    const totalDueAmount = baseAmount + overdueAmount;
+    if (daysEarly > 0) {
+      earlyPaymentDiscount = daysEarly * 1;
+    }
 
-    if (amount !== totalDueAmount) {
+    const totalDueAmount = baseAmount + overdueAmount;
+    const finalPayableAmount = totalDueAmount - earlyPaymentDiscount;
+
+    if (amount !== finalPayableAmount) {
       return res.status(400).json({
-        message: `Please pay the full amount of ₹${totalDueAmount}`,
-        expectedAmount: totalDueAmount,
+        message: `Please pay the exact amount of ₹${finalPayableAmount}`,
+        expectedAmount: finalPayableAmount,
+        baseAmount,
         overdueAmount,
         overdueDays,
+        earlyPaymentDiscount,
+        daysEarly,
       });
     }
 
     unpaidPayment.status = "paid";
     unpaidPayment.paidDate = today;
     unpaidPayment.overdueAmount = overdueAmount;
+    unpaidPayment.earlyPaymentDiscount = earlyPaymentDiscount;
 
     const transaction = new Transaction({
       type: "repayment",
@@ -210,32 +222,53 @@ async repayLoan(req, res) {
 
     const user = await User.findById(fromUserId).select("email firstName lastName");
 
+    const nextPayment = loan.repaymentSchedule.find(p => p.status === "pending" || p.status === "overdue");
+    let nextDueHTML = "";
+
+    if (nextPayment) {
+      const nextDueDate = new Date(nextPayment.dueDate).toLocaleDateString();
+      const nextAmount = nextPayment.amount.toLocaleString();
+      nextDueHTML = `
+        <hr style="margin: 20px 0;">
+        <h4 style="color: #0d6efd;">📢 Upcoming Repayment</h4>
+        <p><strong>📅 Due Date:</strong> ${nextDueDate}</p>
+        <p><strong>💰 Amount Due:</strong> ₹${nextAmount}</p>
+        <p style="color: #6c757d;">Pay before the due date to avoid late penalties and earn early repayment discounts! 🎁</p>
+      `;
+    }
+
     const emailHTML = `
       <div style="font-family: Arial, sans-serif; background: #f8f9fa; padding: 20px; border-radius: 8px;">
         <h2 style="color: #198754;">✅ Loan Repayment Successful</h2>
         <p>Hi <strong style="color: #0d6efd;">${user.firstName} ${user.lastName}</strong>,</p>
-        <p>You have successfully repaid <strong style="color: #198754;">₹${baseAmount}</strong> 
-        ${overdueAmount > 0 ? `with an <strong style="color: #dc3545;">overdue charge of ₹${overdueAmount}</strong> for <strong>${overdueDays} day(s)</strong>` : ''}.</p>
+        <p>You have successfully repaid <strong style="color: #198754;">₹${baseAmount}</strong>.</p>
+        ${overdueAmount > 0
+          ? `<p>Overdue penalty: <strong style="color: #dc3545;">₹${overdueAmount}</strong> for <strong>${overdueDays} day(s)</strong></p>`
+          : daysEarly > 0
+            ? `<p>🎉 Early payment discount: <strong style="color: green;">₹${earlyPaymentDiscount}</strong> for <strong>${daysEarly} day(s)</strong> early</p>`
+            : ''
+        }
         <p>Total paid: <strong style="color: #0dcaf0;">₹${amount}</strong></p>
         <p>Transaction ID: <strong>${transaction._id}</strong></p>
-        <p>Thank you for your prompt action and support of Farm IT.</p>
+        ${nextDueHTML}
+        <p>Thank you for your responsible repayment and support of Farm IT.</p>
         <br>
         <p>Best regards,<br><strong>Farm IT Team</strong></p>
       </div>
     `;
 
-    await sendEmail(
-      user.email,
-      "Farm IT - Loan Repayment Successful",
-      emailHTML
-    );
-
+    await sendEmail(user.email, "Farm IT - Loan Repayment Successful", emailHTML);
     await loan.save();
 
     res.json({
       message: "Repayment successful",
       loan,
       transaction,
+      overdueAmount,
+      overdueDays,
+      earlyPaymentDiscount,
+      daysEarly,
+      finalPayableAmount,
     });
 
   } catch (err) {
@@ -243,6 +276,95 @@ async repayLoan(req, res) {
     res.status(500).json({ message: "Server error" });
   }
 }
+
+
+// async getRepaymentReminder (req, res) => {
+//   try {
+//     const { id } = req.params;
+
+//     const loan = await Loan.findById(id);
+//     if (!loan) return res.status(404).json({ message: "Loan not found" });
+
+//     const today = new Date();
+
+//     loan.repaymentSchedule.forEach(payment => {
+//       if (payment.status === "pending" && new Date(payment.dueDate) < today) {
+//         payment.status = "overdue";
+//       }
+//     });
+
+//     const unpaidPayment = loan.repaymentSchedule.find(
+//       p => p.status === "pending" || p.status === "overdue"
+//     );
+
+//     if (!unpaidPayment) {
+//       return res.status(400).json({ message: "No unpaid payments found" });
+//     }
+
+//     const dueDate = new Date(unpaidPayment.dueDate);
+//     const baseAmount = unpaidPayment.amount;
+
+//     const overdueDays = Math.max(0, Math.floor((today - dueDate) / (1000 * 60 * 60 * 24)));
+//     const daysEarly = Math.max(0, Math.floor((dueDate - today) / (1000 * 60 * 60 * 24)));
+
+//     let overdueAmount = 0;
+//     let earlyPaymentDiscount = 0;
+
+//     if (overdueDays > 0) {
+//       const penaltyBlocks = Math.ceil(baseAmount / 10000);
+//       overdueAmount = penaltyBlocks * 20 * overdueDays;
+//     }
+
+//     if (daysEarly > 0) {
+//       earlyPaymentDiscount = daysEarly * 1; // ₹1 per day early
+//     }
+
+//     const totalDueAmount = baseAmount + overdueAmount;
+//     const finalPayableAmount = totalDueAmount - earlyPaymentDiscount;
+
+//     const userId = loan.user || loan.borrower;
+//     const user = await User.findById(userId).select("email firstName lastName");
+//     if (!user) return res.status(404).json({ message: "User not found" });
+
+//     // 📧 Optional email alert
+//     const emailHTML = `
+//       <div style="font-family: Arial, sans-serif; background: #fff3cd; padding: 20px; border-radius: 8px;">
+//         <h2 style="color: #fd7e14;">💰 Upcoming Loan Repayment Alert</h2>
+//         <p>Hi <strong>${user.firstName} ${user.lastName}</strong>,</p>
+//         <p>Your next repayment of <strong>₹${baseAmount}</strong> is due on <strong>${dueDate.toDateString()}</strong>.</p>
+//         ${overdueDays > 0 ? `
+//           <p>⏰ Penalty: <strong style="color: red;">₹${overdueAmount}</strong> for <strong>${overdueDays}</strong> day(s) late</p>
+//         ` : daysEarly > 0 ? `
+//           <p>🎉 Early Discount: <strong style="color: green;">₹${earlyPaymentDiscount}</strong> for <strong>${daysEarly}</strong> day(s) early</p>
+//         ` : `
+//           <p>Please pay on or before the due date to avoid penalties.</p>
+//         `}
+//         <p>Total payable now: <strong style="color: green;">₹${finalPayableAmount}</strong></p>
+//         <p>Thank you for staying on track with your loan.</p>
+//         <br>
+//         <p>Regards,<br><strong>Farm IT Team</strong></p>
+//       </div>
+//     `;
+
+//     await sendEmail(user.email, "Farm IT - Repayment Alert", emailHTML);
+
+//     res.json({
+//       message: "Repayment reminder calculated and email sent.",
+//       userEmail: user.email,
+//       baseAmount,
+//       overdueAmount,
+//       overdueDays,
+//       earlyPaymentDiscount,
+//       daysEarly,
+//       finalPayableAmount,
+//     });
+
+//   } catch (err) {
+//     console.error(err);
+//     res.status(500).json({ message: "Server error" });
+//   }
+// };
+
 
 
 

@@ -42,7 +42,7 @@ const MyLoan = () => {
       } catch (err) {
         if (err.response?.data?.expectedAmount) {
           toast.error(
-            `Please repay full amount: ₹${err.response.data.expectedAmount} (Overdue: ₹${err.response.data.overdueAmount})`
+            `Please repay exact amount: ₹${err.response.data.expectedAmount} (Overdue: ₹${err.response.data.overdueAmount || 0}, Early Discount: ₹${err.response.data.earlyPaymentDiscount || 0})`
           );
         } else {
           toast.error("Error while repaying amount.");
@@ -67,10 +67,7 @@ const MyLoan = () => {
     <>
       <Navbar UserType={"farmer"} />
       <div className="my-loans-container">
-        <h1 style={{ marginTop: "30px" }} className="title">
-          My Loans
-        </h1>
-
+        <h1 style={{ marginTop: "30px" }} className="title">My Loans</h1>
         {loading ? (
           <p className="my-loans-loading">Loading loans...</p>
         ) : loans.length > 0 ? (
@@ -90,9 +87,7 @@ const MyLoan = () => {
                     <td>{loan.farm.name}</td>
                     <td>₹{loan.amount.toLocaleString()}</td>
                     <td>
-                      <span
-                        className={`my-loans-status ${loan.status.toLowerCase()}`}
-                      >
+                      <span className={`my-loans-status ${loan.status.toLowerCase()}`}>
                         {loan.status === "pending" ? "⏳ Pending" : loan.status}
                       </span>
                     </td>
@@ -112,7 +107,6 @@ const MyLoan = () => {
         ) : (
           <p className="my-loans-empty">No loans found.</p>
         )}
-
         <NavLink to={`/issue/farmer`}>
           <button className="report-issue-btn"> ⚠️ Report an Issue?</button>
         </NavLink>
@@ -125,16 +119,10 @@ const MyLoan = () => {
         aria-labelledby="loanModalLabel"
         aria-hidden="true"
       >
-        <div
-          className="modal-dialog modal-dialog-scrollable"
-          style={{ maxWidth: "700px" }}
-        >
+        <div className="modal-dialog modal-dialog-scrollable" style={{ maxWidth: "700px" }}>
           <div className="modal-content">
             <div className="modal-header">
-              <h5 style={{color:"blue"}}
-                className="modal-title fs-4  fw-bold"
-                id="loanModalLabel"
-              >
+              <h5 className="modal-title fs-4 fw-bold text-primary" id="loanModalLabel">
                 {selectedLoan?.farm?.name || "Repayment Details"}
               </h5>
               <button
@@ -145,110 +133,82 @@ const MyLoan = () => {
               ></button>
             </div>
             <div className="modal-body text-start">
-              {selectedLoan && (
-                <>
-                  <p>
-                    <strong>Loan Amount:</strong> ₹
-                    {selectedLoan.amount.toLocaleString()}
-                  </p>
-                  <p>
-                    <strong>Status:</strong>{" "}
-                    <span
-                      className={`my-loans-status ${selectedLoan.status.toLowerCase()}`}
-                    >
-                      {selectedLoan.status === "pending"
-                        ? "⏳ Pending"
-                        : selectedLoan.status}
-                    </span>
-                  </p>
+              {selectedLoan?.repaymentSchedule.map((payment, index) => {
+                const dueDate = new Date(payment.dueDate);
+                const today = new Date();
+                const baseAmount = payment.amount;
 
-                  {selectedLoan.repaymentSchedule.map((payment, index) => {
-                    const dueDate = new Date(payment.dueDate);
-                    const today = new Date();
-                    const overdueDays = Math.max(
-                      0,
-                      Math.floor((today - dueDate) / (1000 * 60 * 60 * 24))
-                    );
-                    const baseAmount = payment.amount;
-                    const penaltyBlocks = Math.ceil(baseAmount / 10000);
-                    const overdueAmount =
-                      overdueDays > 0 ? penaltyBlocks * 20 * overdueDays : 0;
-                    const totalDue = baseAmount + overdueAmount;
+                const overdueDays = Math.max(0, Math.floor((today - dueDate) / (1000 * 60 * 60 * 24)));
+                const daysEarly = Math.max(0, Math.floor((dueDate - today) / (1000 * 60 * 60 * 24)));
 
-                    const statusClass =
-                      payment.status === "paid"
-                        ? "paid"
-                        : overdueDays > 0
-                        ? "overdue"
-                        : "pending";
+                const penaltyBlocks = Math.ceil(baseAmount / 10000);
+                const overdueAmount = overdueDays > 0 ? penaltyBlocks * 20 * overdueDays : 0;
+                const earlyDiscount = daysEarly > 0 ? daysEarly * 1 : 0;
 
-                    const statusLabel =
-                      payment.status === "paid"
-                        ? "✅ Paid"
-                        : overdueDays > 0
-                        ? "⚠️ Overdue"
-                        : "⏳ Pending";
+                const totalDue = baseAmount + overdueAmount;
+                const finalPayable = totalDue - earlyDiscount;
 
-                    return (
-                      <li
-                        key={index}
-                        className="border rounded p-3 mb-3 bg-light"
-                      >
-                        <p>
-                          <strong>Due Date:</strong>{" "}
-                          {dueDate.toLocaleDateString()}
-                        </p>
-                        <p>
-                          <strong>Base Amount:</strong> ₹
-                          {baseAmount.toLocaleString()}
-                        </p>
-                        <p>
-                          <strong>Status:</strong>{" "}
-                          <span className={`my-loans-status ${statusClass}`}>
-                            {statusLabel}
-                          </span>
-                        </p>
-                        {statusClass === "overdue" && (
-                          <>
-                            <p>
-                              <strong>Overdue Days:</strong> {overdueDays} days
-                            </p>
-                            <p>
-                              <strong>Overdue Amount:</strong> ₹
-                              {overdueAmount.toLocaleString()}
-                            </p>
-                            <p>
-                              <strong>Total Due:</strong> ₹
-                              {totalDue.toLocaleString()}
-                            </p>
-                          </>
-                        )}
-                        {payment.status === "pending" && (
-                          <button
-                            className="btn btn-success btn-lg mt-2 fw-bold px-4 py-2"
-                            onClick={() =>
-                              handleRepayment(
-                                selectedLoan._id,
-                                totalDue,
-                                selectedLoan.investors[0]?.investor._id
-                              )
-                            }
-                          >
-                            Repay ₹{totalDue.toLocaleString()}
-                          </button>
-                        )}
-                      </li>
-                    );
-                  })}
-                </>
-              )}
+                const statusClass =
+                  payment.status === "paid"
+                    ? "paid"
+                    : overdueDays > 0
+                    ? "overdue"
+                    : "pending";
+
+                const statusLabel =
+                  payment.status === "paid"
+                    ? "✅ Paid"
+                    : overdueDays > 0
+                    ? "⚠️ Overdue"
+                    : "⏳ Pending";
+
+                return (
+                  <li key={index} className="border rounded p-3 mb-3 bg-light">
+                    <p><strong>Due Date:</strong> {dueDate.toLocaleDateString()}</p>
+                    <p><strong>Base Amount:</strong> ₹{baseAmount.toLocaleString()}</p>
+                    <p>
+                      <strong>Status:</strong>{" "}
+                      <span className={`my-loans-status ${statusClass}`}>{statusLabel}</span>
+                    </p>
+                    {statusClass === "overdue" && (
+                      <>
+                        <p><strong>Overdue Days:</strong> {overdueDays} day(s)</p>
+                        <p><strong>Overdue Amount:</strong> ₹{overdueAmount.toLocaleString()}</p>
+                      </>
+                    )}
+                    {daysEarly > 0 && (
+                      <p>
+                        <strong>🎁 Early Discount:</strong> ₹{earlyDiscount.toLocaleString()} for {daysEarly} day(s)
+                      </p>
+                    )}
+                    {(overdueAmount > 0 || earlyDiscount > 0) && (
+                      <p>
+                        <strong>Total Payable:</strong> ₹{finalPayable.toLocaleString()}
+                      </p>
+                    )}
+                    {payment.status === "pending" && (
+                      <>
+                        
+                        <button
+                          className="btn btn-success btn-lg mt-2 fw-bold px-4 py-2 me-2"
+                          onClick={() =>
+                            handleRepayment(
+                              selectedLoan._id,
+                              finalPayable,
+                              selectedLoan.investors[0]?.investor._id
+                            )
+                          }
+                        >
+                          Repay ₹{finalPayable.toLocaleString()}
+                        </button>
+                      </>
+                    )}
+                  </li>
+                );
+              })}
             </div>
             <div className="modal-footer">
-              <button
-                type="button"
-                className="btn btn-secondary"
-                data-bs-dismiss="modal"
-              >
+              <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">
                 Close
               </button>
             </div>

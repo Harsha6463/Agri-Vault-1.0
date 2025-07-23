@@ -141,8 +141,8 @@ const MyLoan = () => {
                 const overdueDays = Math.max(0, Math.floor((today - dueDate) / (1000 * 60 * 60 * 24)));
                 const daysEarly = Math.max(0, Math.floor((dueDate - today) / (1000 * 60 * 60 * 24)));
 
-                const penaltyBlocks = Math.ceil(baseAmount / 10000);
-                const overdueAmount = overdueDays > 0 ? penaltyBlocks * 20 * overdueDays : 0;
+                const perDayPenalty = baseAmount < 10000 ? 2 : 5;
+                const overdueAmount = overdueDays > 0 ? perDayPenalty * overdueDays : 0;
                 const earlyDiscount = daysEarly > 0 ? daysEarly * 1 : 0;
 
                 const totalDue = baseAmount + overdueAmount;
@@ -187,21 +187,18 @@ const MyLoan = () => {
                       </p>
                     )}
                     {payment.status === "pending" && (
-                      <>
-                        
-                        <button
-                          className="btn btn-success btn-lg mt-2 fw-bold px-4 py-2 me-2"
-                          onClick={() =>
-                            handleRepayment(
-                              selectedLoan._id,
-                              finalPayable,
-                              selectedLoan.investors[0]?.investor._id
-                            )
-                          }
-                        >
-                          Repay ₹{finalPayable.toLocaleString()}
-                        </button>
-                      </>
+                      <button
+                        className="btn btn-success btn-lg mt-2 fw-bold px-4 py-2 me-2"
+                        onClick={() =>
+                          handleRepayment(
+                            selectedLoan._id,
+                            finalPayable,
+                            selectedLoan.investors[0]?.investor._id
+                          )
+                        }
+                      >
+                        Repay ₹{finalPayable.toLocaleString()}
+                      </button>
                     )}
                   </li>
                 );

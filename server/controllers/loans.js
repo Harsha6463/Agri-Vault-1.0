@@ -62,7 +62,6 @@ class LoanController {
 
     const user = await User.findById(req.user.userId).select('email firstName lastName');
 
-    // ✅ Send colorful email on submission
     await sendEmail(
       user.email,
       "Farm IT - Loan Request Submitted",
@@ -112,7 +111,7 @@ class LoanController {
     const farm = await Farm.findById(loan.farm);
     const user = await User.findById(fromUserId).select('email firstName lastName');
 
-    // ✅ Send colorful confirmation email
+ 
     await sendEmail(
       user.email,
       "Farm IT - Loan Investment Submitted",
@@ -155,6 +154,7 @@ async repayLoan(req, res) {
 
     const today = new Date();
 
+    // Mark overdue payments
     loan.repaymentSchedule.forEach(payment => {
       if (payment.status === "pending" && new Date(payment.dueDate) < today) {
         payment.status = "overdue";
@@ -179,8 +179,8 @@ async repayLoan(req, res) {
     let earlyPaymentDiscount = 0;
 
     if (overdueDays > 0) {
-      const penaltyBlocks = Math.ceil(baseAmount / 10000);
-      overdueAmount = penaltyBlocks * 20 * overdueDays;
+      const penaltyRate = baseAmount > 10000 ? 5 : 2;
+      overdueAmount = penaltyRate * overdueDays;
     }
 
     if (daysEarly > 0) {
@@ -222,38 +222,52 @@ async repayLoan(req, res) {
 
     const user = await User.findById(fromUserId).select("email firstName lastName");
 
-    const nextPayment = loan.repaymentSchedule.find(p => p.status === "pending" || p.status === "overdue");
-    let nextDueHTML = "";
+    const nextPayment = loan.repaymentSchedule.find(
+      p => p.status === "pending" || p.status === "overdue"
+    );
 
+    let nextDueHTML = "";
     if (nextPayment) {
       const nextDueDate = new Date(nextPayment.dueDate).toLocaleDateString();
       const nextAmount = nextPayment.amount.toLocaleString();
       nextDueHTML = `
-        <hr style="margin: 20px 0;">
-        <h4 style="color: #0d6efd;">📢 Upcoming Repayment</h4>
-        <p><strong>📅 Due Date:</strong> ${nextDueDate}</p>
-        <p><strong>💰 Amount Due:</strong> ₹${nextAmount}</p>
-        <p style="color: #6c757d;">Pay before the due date to avoid late penalties and earn early repayment discounts! 🎁</p>
+        <div style="margin-top: 30px;">
+          <h3 style="color: #8ab4f8;">📅 Next Payment</h3>
+          <p><strong>Due Date:</strong> ${nextDueDate}</p>
+          <p><strong>Amount:</strong> ₹${nextAmount}</p>
+          <p style="color: #aaa;">Repay early to get discounts or avoid penalties!</p>
+        </div>
       `;
     }
 
     const emailHTML = `
-      <div style="font-family: Arial, sans-serif; background: #f8f9fa; padding: 20px; border-radius: 8px;">
-        <h2 style="color: #198754;">✅ Loan Repayment Successful</h2>
-        <p>Hi <strong style="color: #0d6efd;">${user.firstName} ${user.lastName}</strong>,</p>
-        <p>You have successfully repaid <strong style="color: #198754;">₹${baseAmount}</strong>.</p>
+      <div style="font-family: 'Segoe UI', Roboto, sans-serif; background: #121212; color: #ffffff; padding: 30px; border-radius: 10px;">
+        <h2 style="color: #bb86fc; margin-bottom: 20px;">✅ ₹${amount.toFixed(2)} Repayment Successful</h2>
+
+        <p style="font-size: 16px;">Hi <strong>${user.firstName} ${user.lastName}</strong>,</p>
+
+        <p style="font-size: 16px;">Your repayment of <strong style="color: #03dac6;">₹${baseAmount.toFixed(2)}</strong> has been processed successfully.</p>
+
         ${overdueAmount > 0
-          ? `<p>Overdue penalty: <strong style="color: #dc3545;">₹${overdueAmount}</strong> for <strong>${overdueDays} day(s)</strong></p>`
+          ? `<p style="color: #cf6679;">Late penalty applied: ₹${overdueAmount} for ${overdueDays} day(s) overdue.</p>`
           : daysEarly > 0
-            ? `<p>🎉 Early payment discount: <strong style="color: green;">₹${earlyPaymentDiscount}</strong> for <strong>${daysEarly} day(s)</strong> early</p>`
-            : ''
+            ? `<p style="color: #03dac6;">🎉 You received ₹${earlyPaymentDiscount} discount for paying ${daysEarly} day(s) early.</p>`
+            : `<p style="color: #b0bec5;">Paid on time. 👍</p>`
         }
-        <p>Total paid: <strong style="color: #0dcaf0;">₹${amount}</strong></p>
-        <p>Transaction ID: <strong>${transaction._id}</strong></p>
+
+        <p style="margin-top: 20px; font-size: 18px;">
+          <strong>Total Paid:</strong> ₹${amount.toFixed(2)}
+        </p>
+
+        <p style="margin-top: 10px; color: #8ab4f8;">Transaction ID: <code>${transaction._id}</code></p>
+
         ${nextDueHTML}
-        <p>Thank you for your responsible repayment and support of Farm IT.</p>
-        <br>
-        <p>Best regards,<br><strong>Farm IT Team</strong></p>
+
+        <hr style="margin: 30px 0; border: 0.5px solid #333;">
+
+        <p style="font-size: 15px; color: #aaa;">Thanks for repaying on Farm IT. Keep track of your next payments to avoid penalties and earn discounts. 🚜</p>
+
+        <p style="margin-top: 20px;">– <strong style="color: #bb86fc;">Farm IT Team</strong></p>
       </div>
     `;
 
@@ -278,92 +292,6 @@ async repayLoan(req, res) {
 }
 
 
-// async getRepaymentReminder (req, res) => {
-//   try {
-//     const { id } = req.params;
-
-//     const loan = await Loan.findById(id);
-//     if (!loan) return res.status(404).json({ message: "Loan not found" });
-
-//     const today = new Date();
-
-//     loan.repaymentSchedule.forEach(payment => {
-//       if (payment.status === "pending" && new Date(payment.dueDate) < today) {
-//         payment.status = "overdue";
-//       }
-//     });
-
-//     const unpaidPayment = loan.repaymentSchedule.find(
-//       p => p.status === "pending" || p.status === "overdue"
-//     );
-
-//     if (!unpaidPayment) {
-//       return res.status(400).json({ message: "No unpaid payments found" });
-//     }
-
-//     const dueDate = new Date(unpaidPayment.dueDate);
-//     const baseAmount = unpaidPayment.amount;
-
-//     const overdueDays = Math.max(0, Math.floor((today - dueDate) / (1000 * 60 * 60 * 24)));
-//     const daysEarly = Math.max(0, Math.floor((dueDate - today) / (1000 * 60 * 60 * 24)));
-
-//     let overdueAmount = 0;
-//     let earlyPaymentDiscount = 0;
-
-//     if (overdueDays > 0) {
-//       const penaltyBlocks = Math.ceil(baseAmount / 10000);
-//       overdueAmount = penaltyBlocks * 20 * overdueDays;
-//     }
-
-//     if (daysEarly > 0) {
-//       earlyPaymentDiscount = daysEarly * 1; // ₹1 per day early
-//     }
-
-//     const totalDueAmount = baseAmount + overdueAmount;
-//     const finalPayableAmount = totalDueAmount - earlyPaymentDiscount;
-
-//     const userId = loan.user || loan.borrower;
-//     const user = await User.findById(userId).select("email firstName lastName");
-//     if (!user) return res.status(404).json({ message: "User not found" });
-
-//     // 📧 Optional email alert
-//     const emailHTML = `
-//       <div style="font-family: Arial, sans-serif; background: #fff3cd; padding: 20px; border-radius: 8px;">
-//         <h2 style="color: #fd7e14;">💰 Upcoming Loan Repayment Alert</h2>
-//         <p>Hi <strong>${user.firstName} ${user.lastName}</strong>,</p>
-//         <p>Your next repayment of <strong>₹${baseAmount}</strong> is due on <strong>${dueDate.toDateString()}</strong>.</p>
-//         ${overdueDays > 0 ? `
-//           <p>⏰ Penalty: <strong style="color: red;">₹${overdueAmount}</strong> for <strong>${overdueDays}</strong> day(s) late</p>
-//         ` : daysEarly > 0 ? `
-//           <p>🎉 Early Discount: <strong style="color: green;">₹${earlyPaymentDiscount}</strong> for <strong>${daysEarly}</strong> day(s) early</p>
-//         ` : `
-//           <p>Please pay on or before the due date to avoid penalties.</p>
-//         `}
-//         <p>Total payable now: <strong style="color: green;">₹${finalPayableAmount}</strong></p>
-//         <p>Thank you for staying on track with your loan.</p>
-//         <br>
-//         <p>Regards,<br><strong>Farm IT Team</strong></p>
-//       </div>
-//     `;
-
-//     await sendEmail(user.email, "Farm IT - Repayment Alert", emailHTML);
-
-//     res.json({
-//       message: "Repayment reminder calculated and email sent.",
-//       userEmail: user.email,
-//       baseAmount,
-//       overdueAmount,
-//       overdueDays,
-//       earlyPaymentDiscount,
-//       daysEarly,
-//       finalPayableAmount,
-//     });
-
-//   } catch (err) {
-//     console.error(err);
-//     res.status(500).json({ message: "Server error" });
-//   }
-// };
 
 
 
@@ -507,7 +435,6 @@ async repayLoan(req, res) {
 
     await loan.save();
 
-    // 🎯 Email to Farmer
     await sendEmail(
       farmerUser.email,
       "Farm IT - Investment Credited",
@@ -551,135 +478,10 @@ async repayLoan(req, res) {
 
   
   
+
+
+
 }
 
 export default LoanController;
 
-// async creditInvestment(req, res) {
-//   try {
-//     const { loanId, investorId } = req.body;
-//     const loan = await Loan.findById(loanId).populate("farm");
-//     if (!loan) return res.status(404).json({ message: "Loan not found" });
-
-//     const investor = loan.investors.find(
-//       (inv) => inv.investor.toString() === investorId._id
-//     );
-//     if (!investor)
-//       return res.status(404).json({ message: "Investor not found" });
-
-//     if (loan.status !== "verified") {
-//       return res
-//         .status(400)
-//         .json({ message: "Investment must be verified before crediting" });
-//     }
-
-//     investor.status = "debited";
-
-//     const paymentOrder = await createOrder({
-//       appId: process.env.CASHFREE_APP_ID,
-//       secretKey: process.env.CASHFREE_SECRET_KEY,
-//       orderId: `order-${Date.now()}`,
-//       orderAmount: investor.amount,
-//       customerName: `${investor.firstName} ${investor.lastName}`,
-//       customerEmail: investor.email,
-//       returnUrl: "https://yourdomain.com/payment/return",
-//       cancelUrl: "https://yourdomain.com/payment/cancel",
-//     });
-
-//     if (!paymentOrder || paymentOrder.status !== "OK") {
-//       return res
-//         .status(500)
-//         .json({ message: "Failed to create payment order" });
-//     }
-
-//     const paymentLink = paymentOrder.paymentLink;
-
-//     const investorUser = await User.findById(investor.investor).select(
-//       "email firstName lastName"
-//     );
-
-//     await sendEmail(
-//       investorUser.email,
-//       "Farm IT - Investment Payment Link",
-//       `<p>Dear ${investorUser.firstName} ${investorUser.lastName},</p>
-//       <p>Your investment payment is ready. Please complete the payment by clicking the link below:</p>
-//       <p><a href="${paymentLink}" target="_blank">Complete Payment</a></p>
-//       <p>Thank you for your support!</p>
-//       <p>Best regards,<br>Farm IT Team</p>`
-//     );
-
-//     await Transaction.create({
-//       loan: loan._id,
-//       from: investor.investor,
-//       to: loan.farm.farmer,
-//       amount: investor.amount,
-//       type: "investment",
-//       date: new Date(),
-//     });
-
-//     loan.status = "credited";
-
-//     const repaymentSchedule = await this.generateRepaymentSchedule(
-//       loan.amount,
-//       loan.interestRate,
-//       loan.duration
-//     );
-//     loan.repaymentSchedule = repaymentSchedule;
-
-//     const farmerUserInfo = await User.findById(loan.farm.farmer).select(
-//       "email firstName lastName"
-//     );
-
-//     await sendEmail(
-//       farmerUserInfo.email,
-//       "Farm IT - Investment Credited",
-//       `<p>Dear ${farmerUserInfo.firstName} ${farmerUserInfo.lastName},</p>
-//         <p>We are happy to inform you that your investment in the loan for the farm "${loan.farm.name}" has been successfully credited 🎉 🎉.</p>
-//         <p>Thank you for your support!</p>
-//         <p>Best regards,<br>Farm IT Team</p>`
-//     );
-
-//     await sendEmail(
-//       investorUser.email,
-//       "Farm IT - Investment Debited",
-//       `<p>Dear ${investorUser.firstName} ${investorUser.lastName},</p>
-//         <p>Your investment has been debited from your account, and the loan is now fully processed.</p>
-//         <p>You will begin receiving repayment schedule notifications shortly.</p>
-//         <p>Thank you for your support!</p>
-//         <p>Best regards,<br>Farm IT Team</p>`
-//     );
-
-//     await loan.save();
-
-//     res
-//       .status(200)
-//       .json({ message: "Investment credited and debited successfully." });
-//   } catch (error) {
-//     console.log(error);
-//     res.status(500).json({ message: "Server error", error: error.message });
-//   }
-// }
-
-// async generateRepaymentSchedule(amount, interestRate, duration) {
-//   const monthlyInterest = interestRate / 12 / 100;
-//   const monthlyPayment =
-//     (amount * monthlyInterest * Math.pow(1 + monthlyInterest, duration)) /
-//     (Math.pow(1 + monthlyInterest, duration) - 1);
-
-//   const schedule = [];
-//   let remainingBalance = amount;
-
-//   for (let i = 1; i <= duration; i++) {
-//     const interest = remainingBalance * monthlyInterest;
-//     const principal = monthlyPayment - interest;
-//     remainingBalance -= principal;
-
-//     schedule.push({
-//       dueDate: new Date(Date.now() + i * 30 * 24 * 60 * 60 * 1000),
-//       amount: monthlyPayment,
-//       status: "pending",  
-//     });
-//   }
-
-//   return schedule;
-// }

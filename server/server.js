@@ -12,7 +12,7 @@ import documentRoutes from "./routes/documents.js";
 import adminRoutes from "./routes/admin.js";
 import issueRoutes from "./routes/issues.js";
 import contactus from "./routes/contact.js";
-
+import "./cron.js"
 dotenv.config();
 
 const app = express();

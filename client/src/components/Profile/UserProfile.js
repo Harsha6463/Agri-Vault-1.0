@@ -94,7 +94,7 @@ const UserProfile = () => {
   return (
     <div className="profile-page">
       <Navbar UserType={user.role} />
-      <div className="container min-vh-100 d-flex justify-content-center align-items-center">
+      <div className=" min-vh-100 d-flex justify-content-center align-items-center">
         <div
           className="card shadow-lg w-100"
           style={{ maxWidth: "960px", backgroundColor: "#000", color: "#fff" }}

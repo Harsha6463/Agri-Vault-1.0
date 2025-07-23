@@ -195,3 +195,14 @@ strong {
   color: white;
   margin-top: 10px;
 }
+.modal-body {
+  max-height: 600px;
+  overflow-y: auto;
+  scrollbar-width: none;          /* Firefox */
+  -ms-overflow-style: none;       /* Internet Explorer 10+ */
+}
+
+.modal-body::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;        /* Chrome/Safari/Webkit */
+}

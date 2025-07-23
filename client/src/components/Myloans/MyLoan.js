@@ -42,7 +42,11 @@ const MyLoan = () => {
       } catch (err) {
         if (err.response?.data?.expectedAmount) {
           toast.error(
-            `Please repay exact amount: ₹${err.response.data.expectedAmount} (Overdue: ₹${err.response.data.overdueAmount || 0}, Early Discount: ₹${err.response.data.earlyPaymentDiscount || 0})`
+            `Please repay exact amount: ₹${
+              err.response.data.expectedAmount
+            } (Overdue: ₹${
+              err.response.data.overdueAmount || 0
+            }, Early Discount: ₹${err.response.data.earlyPaymentDiscount || 0})`
           );
         } else {
           toast.error("Error while repaying amount.");
@@ -67,7 +71,9 @@ const MyLoan = () => {
     <>
       <Navbar UserType={"farmer"} />
       <div className="my-loans-container">
-        <h1 style={{ marginTop: "30px" }} className="title">My Loans</h1>
+        <h1 style={{ marginTop: "30px" }} className="title">
+          My Loans
+        </h1>
         {loading ? (
           <p className="my-loans-loading">Loading loans...</p>
         ) : loans.length > 0 ? (
@@ -87,7 +93,9 @@ const MyLoan = () => {
                     <td>{loan.farm.name}</td>
                     <td>₹{loan.amount.toLocaleString()}</td>
                     <td>
-                      <span className={`my-loans-status ${loan.status.toLowerCase()}`}>
+                      <span
+                        className={`my-loans-status ${loan.status.toLowerCase()}`}
+                      >
                         {loan.status === "pending" ? "⏳ Pending" : loan.status}
                       </span>
                     </td>
@@ -119,18 +127,32 @@ const MyLoan = () => {
         aria-labelledby="loanModalLabel"
         aria-hidden="true"
       >
-        <div className="modal-dialog modal-dialog-scrollable" style={{ maxWidth: "700px" }}>
+        <div
+          className="modal-dialog modal-dialog-scrollable"
+          style={{ maxWidth: "700px" }}
+        >
           <div className="modal-content">
             <div className="modal-header">
-              <h5 className="modal-title fs-4 fw-bold text-primary" id="loanModalLabel">
+              <h5
+                className="modal-title fs-4 fw-bold text-primary"
+                id="loanModalLabel"
+              >
                 {selectedLoan?.farm?.name || "Repayment Details"}
               </h5>
               <button
                 type="button"
-                className="btn-close"
+                className="btn"
                 data-bs-dismiss="modal"
                 aria-label="Close"
-              ></button>
+                style={{
+                  fontSize: "2.5rem",
+                  color: "black",
+                  border: "none",
+                  background: "transparent",
+                }}
+              >
+                ×
+              </button>
             </div>
             <div className="modal-body text-start">
               {selectedLoan?.repaymentSchedule.map((payment, index) => {
@@ -138,11 +160,18 @@ const MyLoan = () => {
                 const today = new Date();
                 const baseAmount = payment.amount;
 
-                const overdueDays = Math.max(0, Math.floor((today - dueDate) / (1000 * 60 * 60 * 24)));
-                const daysEarly = Math.max(0, Math.floor((dueDate - today) / (1000 * 60 * 60 * 24)));
+                const overdueDays = Math.max(
+                  0,
+                  Math.floor((today - dueDate) / (1000 * 60 * 60 * 24))
+                );
+                const daysEarly = Math.max(
+                  0,
+                  Math.floor((dueDate - today) / (1000 * 60 * 60 * 24))
+                );
 
                 const perDayPenalty = baseAmount < 10000 ? 2 : 5;
-                const overdueAmount = overdueDays > 0 ? perDayPenalty * overdueDays : 0;
+                const overdueAmount =
+                  overdueDays > 0 ? perDayPenalty * overdueDays : 0;
                 const earlyDiscount = daysEarly > 0 ? daysEarly * 1 : 0;
 
                 const totalDue = baseAmount + overdueAmount;
@@ -164,26 +193,40 @@ const MyLoan = () => {
 
                 return (
                   <li key={index} className="border rounded p-3 mb-3 bg-light">
-                    <p><strong>Due Date:</strong> {dueDate.toLocaleDateString()}</p>
-                    <p><strong>Base Amount:</strong> ₹{baseAmount.toLocaleString()}</p>
+                    <p>
+                      <strong>Due Date:</strong> {dueDate.toLocaleDateString()}
+                    </p>
+                    <p>
+                      <strong>Base Amount:</strong> ₹
+                      {baseAmount.toLocaleString()}
+                    </p>
                     <p>
                       <strong>Status:</strong>{" "}
-                      <span className={`my-loans-status ${statusClass}`}>{statusLabel}</span>
+                      <span className={`my-loans-status ${statusClass}`}>
+                        {statusLabel}
+                      </span>
                     </p>
                     {statusClass === "overdue" && (
                       <>
-                        <p><strong>Overdue Days:</strong> {overdueDays} day(s)</p>
-                        <p><strong>Overdue Amount:</strong> ₹{overdueAmount.toLocaleString()}</p>
+                        <p>
+                          <strong>Overdue Days:</strong> {overdueDays} day(s)
+                        </p>
+                        <p>
+                          <strong>Overdue Amount:</strong> ₹
+                          {overdueAmount.toLocaleString()}
+                        </p>
                       </>
                     )}
                     {daysEarly > 0 && (
                       <p>
-                        <strong>🎁 Early Discount:</strong> ₹{earlyDiscount.toLocaleString()} for {daysEarly} day(s)
+                        <strong>🎁 Early Discount:</strong> ₹
+                        {earlyDiscount.toLocaleString()} for {daysEarly} day(s)
                       </p>
                     )}
                     {(overdueAmount > 0 || earlyDiscount > 0) && (
                       <p>
-                        <strong>Total Payable:</strong> ₹{finalPayable.toLocaleString()}
+                        <strong>Total Payable:</strong> ₹
+                        {finalPayable.toLocaleString()}
                       </p>
                     )}
                     {payment.status === "pending" && (
@@ -205,7 +248,11 @@ const MyLoan = () => {
               })}
             </div>
             <div className="modal-footer">
-              <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">
+              <button
+                type="button"
+                className="btn btn-dark"
+                data-bs-dismiss="modal"
+              >
                 Close
               </button>
             </div>

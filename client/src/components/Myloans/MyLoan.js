@@ -22,38 +22,34 @@ const MyLoan = () => {
     }
   };
 
-  const handleRepayment = async (loanId, amount, investorId) => {
-    const farmerId = localStorage.getItem("farmerId");
-    const confirmed = window.confirm(`Do you want to repay ₹${amount}?`);
-    if (confirmed) {
-      try {
-        const response = await API.post(`/loans/${loanId}/repay`, {
-          amount,
-          fromUserId: farmerId,
-          toUserId: investorId,
-        });
+const handleRepayment = async (loanId, amount, investorId) => {
+  const farmerId = localStorage.getItem("farmerId");
+  const confirmed = window.confirm(`Do you want to repay ₹${amount}?`);
+  if (confirmed) {
+    try {
+      const response = await API.post(`/loans/${loanId}/repay`, {
+        amount,
+        fromUserId: farmerId,
+        toUserId: investorId,
+      });
 
-        if (response.data?.message) {
-          toast.success(response.data.message);
-          fetchLoans();
-        } else {
-          toast.error("Unexpected response.");
-        }
-      } catch (err) {
-        if (err.response?.data?.expectedAmount) {
-          toast.error(
-            `Please repay exact amount: ₹${
-              err.response.data.expectedAmount
-            } (Overdue: ₹${
-              err.response.data.overdueAmount || 0
-            }, Early Discount: ₹${err.response.data.earlyPaymentDiscount || 0})`
-          );
-        } else {
-          toast.error("Error while repaying amount.");
-        }
+      if (response.data?.message) {
+        toast.success(response.data.message);
+        await fetchLoans(); // ✅ Just refresh all loans
+      } else {
+        toast.error("Unexpected response.");
+      }
+    } catch (err) {
+      if (err.response?.data?.expectedAmount) {
+        toast.error(
+          `Please repay exact amount: ₹${err.response.data.expectedAmount} (Overdue: ₹${err.response.data.overdueAmount || 0})`
+        );
+      } else {
+        toast.error("Error while repaying amount.");
       }
     }
-  };
+  }
+};
 
   useEffect(() => {
     fetchLoans();
@@ -164,18 +160,12 @@ const MyLoan = () => {
                   0,
                   Math.floor((today - dueDate) / (1000 * 60 * 60 * 24))
                 );
-                const daysEarly = Math.max(
-                  0,
-                  Math.floor((dueDate - today) / (1000 * 60 * 60 * 24))
-                );
 
                 const perDayPenalty = baseAmount < 10000 ? 2 : 5;
                 const overdueAmount =
                   overdueDays > 0 ? perDayPenalty * overdueDays : 0;
-                const earlyDiscount = daysEarly > 0 ? daysEarly * 1 : 0;
 
-                const totalDue = baseAmount + overdueAmount;
-                const finalPayable = totalDue - earlyDiscount;
+                const totalPayable = baseAmount + overdueAmount;
 
                 const statusClass =
                   payment.status === "paid"
@@ -194,7 +184,8 @@ const MyLoan = () => {
                 return (
                   <li key={index} className="border rounded p-3 mb-3 bg-light">
                     <p>
-                      <strong>Due Date:</strong> {dueDate.toLocaleDateString()}
+                      <strong>Due Date:</strong>{" "}
+                      {dueDate.toLocaleDateString()}
                     </p>
                     <p>
                       <strong>Base Amount:</strong> ₹
@@ -217,30 +208,24 @@ const MyLoan = () => {
                         </p>
                       </>
                     )}
-                    {daysEarly > 0 && (
-                      <p>
-                        <strong>🎁 Early Discount:</strong> ₹
-                        {earlyDiscount.toLocaleString()} for {daysEarly} day(s)
-                      </p>
-                    )}
-                    {(overdueAmount > 0 || earlyDiscount > 0) && (
+                    {overdueAmount > 0 && (
                       <p>
                         <strong>Total Payable:</strong> ₹
-                        {finalPayable.toLocaleString()}
+                        {totalPayable.toLocaleString()}
                       </p>
                     )}
-                    {payment.status === "pending" && (
+                    {payment.status !== "paid" && (
                       <button
                         className="btn btn-success btn-lg mt-2 fw-bold px-4 py-2 me-2"
                         onClick={() =>
                           handleRepayment(
                             selectedLoan._id,
-                            finalPayable,
+                            totalPayable,
                             selectedLoan.investors[0]?.investor._id
                           )
                         }
                       >
-                        Repay ₹{finalPayable.toLocaleString()}
+                        Repay ₹{totalPayable.toLocaleString()}
                       </button>
                     )}
                   </li>

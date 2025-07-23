@@ -143,18 +143,18 @@ class LoanController {
 
 
 async repayLoan(req, res) {
-  try {
+ try {
     const { amount, toUserId } = req.body;
     const fromUserId = req.user.userId;
-
     const loan = await Loan.findById(req.params.id);
+
     if (!loan) {
       return res.status(404).json({ message: "Loan not found" });
     }
 
     const today = new Date();
 
-    // Mark overdue payments
+    // Update overdue statuses
     loan.repaymentSchedule.forEach(payment => {
       if (payment.status === "pending" && new Date(payment.dueDate) < today) {
         payment.status = "overdue";
@@ -173,22 +173,14 @@ async repayLoan(req, res) {
     const baseAmount = unpaidPayment.amount;
 
     const overdueDays = Math.max(0, Math.floor((today - dueDate) / (1000 * 60 * 60 * 24)));
-    const daysEarly = Math.max(0, Math.floor((dueDate - today) / (1000 * 60 * 60 * 24)));
 
     let overdueAmount = 0;
-    let earlyPaymentDiscount = 0;
-
     if (overdueDays > 0) {
       const penaltyRate = baseAmount > 10000 ? 5 : 2;
       overdueAmount = penaltyRate * overdueDays;
     }
 
-    if (daysEarly > 0) {
-      earlyPaymentDiscount = daysEarly * 1;
-    }
-
-    const totalDueAmount = baseAmount + overdueAmount;
-    const finalPayableAmount = totalDueAmount - earlyPaymentDiscount;
+    const finalPayableAmount = baseAmount + overdueAmount;
 
     if (amount !== finalPayableAmount) {
       return res.status(400).json({
@@ -197,16 +189,15 @@ async repayLoan(req, res) {
         baseAmount,
         overdueAmount,
         overdueDays,
-        earlyPaymentDiscount,
-        daysEarly,
       });
     }
 
+    // Mark payment as paid
     unpaidPayment.status = "paid";
     unpaidPayment.paidDate = today;
     unpaidPayment.overdueAmount = overdueAmount;
-    unpaidPayment.earlyPaymentDiscount = earlyPaymentDiscount;
 
+    // Record transaction
     const transaction = new Transaction({
       type: "repayment",
       amount,
@@ -214,11 +205,15 @@ async repayLoan(req, res) {
       from: fromUserId,
       to: toUserId,
     });
+
     await transaction.save();
 
+    // If all payments are done
     if (loan.repaymentSchedule.every(p => p.status === "paid")) {
       loan.status = "completed";
     }
+
+    await loan.save();
 
     const user = await User.findById(fromUserId).select("email firstName lastName");
 
@@ -226,6 +221,7 @@ async repayLoan(req, res) {
       p => p.status === "pending" || p.status === "overdue"
     );
 
+    // Build next payment info
     let nextDueHTML = "";
     if (nextPayment) {
       const nextDueDate = new Date(nextPayment.dueDate).toLocaleDateString();
@@ -235,11 +231,12 @@ async repayLoan(req, res) {
           <h3 style="color: #8ab4f8;">📅 Next Payment</h3>
           <p><strong>Due Date:</strong> ${nextDueDate}</p>
           <p><strong>Amount:</strong> ₹${nextAmount}</p>
-          <p style="color: #aaa;">Repay early to get discounts or avoid penalties!</p>
+          <p style="color: #aaa;">Avoid late penalties by paying on time!</p>
         </div>
       `;
     }
 
+    // Compose email
     const emailHTML = `
       <div style="font-family: 'Segoe UI', Roboto, sans-serif; background: #121212; color: #ffffff; padding: 30px; border-radius: 10px;">
         <h2 style="color: #bb86fc; margin-bottom: 20px;">✅ ₹${amount.toFixed(2)} Repayment Successful</h2>
@@ -250,9 +247,7 @@ async repayLoan(req, res) {
 
         ${overdueAmount > 0
           ? `<p style="color: #cf6679;">Late penalty applied: ₹${overdueAmount} for ${overdueDays} day(s) overdue.</p>`
-          : daysEarly > 0
-            ? `<p style="color: #03dac6;">🎉 You received ₹${earlyPaymentDiscount} discount for paying ${daysEarly} day(s) early.</p>`
-            : `<p style="color: #b0bec5;">Paid on time. 👍</p>`
+          : `<p style="color: #b0bec5;">Paid on time. 👍</p>`
         }
 
         <p style="margin-top: 20px; font-size: 18px;">
@@ -265,23 +260,21 @@ async repayLoan(req, res) {
 
         <hr style="margin: 30px 0; border: 0.5px solid #333;">
 
-        <p style="font-size: 15px; color: #aaa;">Thanks for repaying on Farm IT. Keep track of your next payments to avoid penalties and earn discounts. 🚜</p>
+        <p style="font-size: 15px; color: #aaa;">Thanks for repaying on Farm IT. Stay on track with your payments to avoid penalties. 🚜</p>
 
         <p style="margin-top: 20px;">– <strong style="color: #bb86fc;">Farm IT Team</strong></p>
       </div>
     `;
 
     await sendEmail(user.email, "Farm IT - Loan Repayment Successful", emailHTML);
-    await loan.save();
 
+    // Return updated loan
     res.json({
       message: "Repayment successful",
       loan,
       transaction,
       overdueAmount,
       overdueDays,
-      earlyPaymentDiscount,
-      daysEarly,
       finalPayableAmount,
     });
 
@@ -290,6 +283,7 @@ async repayLoan(req, res) {
     res.status(500).json({ message: "Server error" });
   }
 }
+
 
 
 

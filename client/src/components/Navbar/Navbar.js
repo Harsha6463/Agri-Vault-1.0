@@ -3,11 +3,11 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   HiUsers, HiHome, HiDocumentText, HiCash, HiChartBar,
   HiOfficeBuilding, HiCreditCard, HiDocumentDuplicate,
-  HiShieldCheck, HiExclamationCircle,
-  HiCog, HiQuestionMarkCircle, HiLogout
+  HiShieldCheck, HiExclamationCircle, HiCog, HiQuestionMarkCircle,
+  HiLogout, HiMenu, HiX
 } from 'react-icons/hi';
 import { FaSeedling, FaLeaf } from 'react-icons/fa';
-import API from '../../API'; // ✅ import your API helper
+import API from '../../API';
 import './Navbar.css';
 
 const navigationConfig = {
@@ -44,6 +44,7 @@ const userMenuItems = [
 
 const Navbar = ({ UserType }) => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [user, setUser] = useState(null);
   const navigate = useNavigate();
   const location = useLocation();
@@ -55,7 +56,9 @@ const Navbar = ({ UserType }) => {
   };
 
   const isActivePath = (path) => location.pathname === path;
+
   const togglePopup = () => setIsPopupOpen((prev) => !prev);
+  const toggleMobileMenu = () => setIsMobileMenuOpen((prev) => !prev);
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -71,29 +74,34 @@ const Navbar = ({ UserType }) => {
         }
       }
     };
-
     fetchUser();
   }, []);
 
   return (
     <nav className="navbar">
       <div className="navbar-container">
+
+        <button className="mobile-toggle" onClick={toggleMobileMenu}>
+          {isMobileMenuOpen ? <HiX /> : <HiMenu />}
+        </button>
+
         <Link to="/" className="logo">
           <div className="logo-icon">
             <FaSeedling />
             <FaLeaf className="leaf-icon" />
           </div>
-          <span style={{ fontSize: "2.5rem" }} className="logo-text">
+          <span className="logo-text">
             Farm<span className="logo-highlight">IT</span>
           </span>
         </Link>
 
-        <div className="nav-links">
+        <div className={`nav-links ${isMobileMenuOpen ? 'open' : ''}`}>
           {navigationConfig[UserType]?.map((item) => (
             <Link
               key={item.path}
               to={item.path}
               className={`nav-item ${isActivePath(item.path) ? 'active' : ''}`}
+              onClick={() => setIsMobileMenuOpen(false)}
             >
               <item.icon className="nav-icon" />
               {item.label}
@@ -104,25 +112,23 @@ const Navbar = ({ UserType }) => {
         {user && (
           <div className="profile-dropdown">
             <button className="profile-btn" onClick={togglePopup}>
-              <div className="profile-icon">
-                <img
-                  src={
-                    user?.profilePic
-                      ? `http://localhost:3600/${user.profilePic}`
-                      : 'https://i.imgur.com/8RKXAIV.jpg'
-                  }
-                  alt="User"
-                  className="nav-profile-pic"
-                />
-              </div>
-              <span style={{fontSize:"1.15rem"}} className="profile-name">{user?.firstName}</span>
+              <img
+                src={
+                  user?.profilePic
+                    ? `http://localhost:3600/${user.profilePic}`
+                    : 'https://i.imgur.com/8RKXAIV.jpg'
+                }
+                alt="User"
+                className="nav-profile-pic"
+              />
+              <span className="profile-name">{user?.firstName}</span>
             </button>
 
             {isPopupOpen && (
               <div className="popup-menu">
                 <div className="popup-header">
-                  <div style={{color:"#fff", textAlign:"left" ,paddingLeft:"10px"}} className="popup-name">{user?.firstName} {user?.lastName}</div>
-                  <div style={{color:"#fff",textAlign:"left" ,paddingLeft:"10px"}} className="popup-email">{user?.email}</div>
+                  <div className="popup-name">{user?.firstName} {user?.lastName}</div>
+                  <div className="popup-email">{user?.email}</div>
                 </div>
                 {userMenuItems.map((item) => (
                   <Link

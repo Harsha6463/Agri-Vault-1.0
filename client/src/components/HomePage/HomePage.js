@@ -32,37 +32,19 @@ const Navbar = () => (
 const HomePage = () => (
   <div id="home" className="homepage">
     <Navbar />
- 
 
-    <div id="farmCarousel" className="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
-    <h2 style={{marginTop:"1px"}} className="carousel-title display-4 text-center text-white">Transforming Agriculture with Smart Technology</h2>
-
-     
-      <ol className="carousel-indicators">
-        <li data-bs-target="#farmCarousel" data-bs-slide-to="0" className="active"></li>
-        <li data-bs-target="#farmCarousel" data-bs-slide-to="1"></li>
-        <li data-bs-target="#farmCarousel" data-bs-slide-to="2"></li>
-        <li data-bs-target="#farmCarousel" data-bs-slide-to="3"></li>
-        <li data-bs-target="#farmCarousel" data-bs-slide-to="4"></li>
-        <li data-bs-target="#farmCarousel" data-bs-slide-to="5"></li>
-        <li data-bs-target="#farmCarousel" data-bs-slide-to="6"></li>
-      </ol>
+    <div id="carouselExampleFade" className="carousel slide carousel-fade" data-bs-ride="carousel">
+      <h2 className="carousel-title display-4 text-center text-white mt-2">Transforming Agriculture with Smart Technology</h2>
       <div className="carousel-inner">
-        {[{
-          src: "/assets/hero_1.jpg", title: "Modern Farming Equipment", desc: "Utilize state-of-the-art tools for maximum efficiency."
-        }, {
-          src: "/assets/hero_2.jpg", title: "Harvesting the Future", desc: "Maximize yield with cutting-edge technology and practices."
-        }, {
-          src: "/assets/hero_3.jpg", title: "Data-Driven Insights", desc: "Monitor your farm’s progress with real-time analytics."
-        }, {
-          src: "/assets/hero_4.jpg", title: "Farming Community", desc: "Join a network of farmers sharing knowledge and support."
-        }, {
-          src: "/assets/hero_5.jpg", title: "Sustainable Farming", desc: "Grow your crops with eco-friendly and sustainable methods."
-        }, {
-          src: "/assets/hero_8.jpg", title: "Smart Irrigation", desc: "Save water and enhance crop health with automated irrigation systems."
-        }, {
-          src: "/assets/hero_10.jpg", title: "Soil Health Monitoring", desc: "Use data-driven tools to monitor and improve soil quality."
-        }].map((item, index) => (
+        {[
+          { src: "/assets/hero_1.jpg", title: "Modern Farming Equipment", desc: "Utilize state-of-the-art tools for maximum efficiency." },
+          { src: "/assets/hero_2.jpg", title: "Harvesting the Future", desc: "Maximize yield with cutting-edge technology and practices." },
+          { src: "/assets/hero_3.jpg", title: "Data-Driven Insights", desc: "Monitor your farm’s progress with real-time analytics." },
+          { src: "/assets/hero_4.jpg", title: "Farming Community", desc: "Join a network of farmers sharing knowledge and support." },
+          { src: "/assets/hero_5.jpg", title: "Sustainable Farming", desc: "Grow your crops with eco-friendly and sustainable methods." },
+          { src: "/assets/hero_8.jpg", title: "Smart Irrigation", desc: "Save water and enhance crop health with automated irrigation systems." },
+          { src: "/assets/hero_10.jpg", title: "Soil Health Monitoring", desc: "Use data-driven tools to monitor and improve soil quality." }
+        ].map((item, index) => (
           <div className={`carousel-item ${index === 0 ? 'active' : ''}`} key={index}>
             <img src={item.src} className="d-block w-100" alt={item.title} />
             <div className="carousel-caption d-none d-md-block">
@@ -72,16 +54,15 @@ const HomePage = () => (
           </div>
         ))}
       </div>
-      <button className="carousel-control-prev" type="button" data-bs-target="#farmCarousel" data-bs-slide="prev">
+      <button className="carousel-control-prev" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="prev">
         <span className="carousel-control-prev-icon" aria-hidden="true"></span>
         <span className="visually-hidden">Previous</span>
       </button>
-      <button className="carousel-control-next" type="button" data-bs-target="#farmCarousel" data-bs-slide="next">
+      <button className="carousel-control-next" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="next">
         <span className="carousel-control-next-icon" aria-hidden="true"></span>
         <span className="visually-hidden">Next</span>
       </button>
     </div>
-    
 
     <section className="features" id="features">
       <h2 className="section-title">Our Features</h2>
@@ -129,7 +110,7 @@ const HomePage = () => (
     <section className="about" id="about">
       <h2 className="section-title">About Us</h2>
       <p>Farm IT is more than just a platform—it's a movement to empower agricultural communities...</p>
-      <p  style={{ marginTop: "15px" }}>We're building a smarter agricultural future—one farm at a time...</p>
+      <p style={{ marginTop: "15px" }}>We're building a smarter agricultural future—one farm at a time...</p>
     </section>
 
     <section className="contact" id="contact">
@@ -138,9 +119,9 @@ const HomePage = () => (
       <div style={{ marginTop: "30px", lineHeight: "2", fontSize: "1.1rem" }}>
         <p><FaEnvelope style={{ marginRight: "10px" }} /> farmit@farmconnect.com</p>
         <p><FaPhone style={{ marginRight: "10px" }} /> +91 9390034150</p>
-        <p><FaMapMarkerAlt style={{ marginRight: "10px" }} />Plat-No:123-23,Cyber-Towers, Hi-Tech City, HYD</p>
+        <p><FaMapMarkerAlt style={{ marginRight: "10px" }} /> Plat-No:123-23, Cyber-Towers, Hi-Tech City, HYD</p>
       </div>
-      <Link to="/contactus" href="mailto:farmit@farmconnect.com" className="cta-btn">Contact Us</Link>
+      <Link to="/contactus" className="cta-btn">Contact Us</Link>
     </section>
 
     <footer className="footer">
@@ -173,9 +154,7 @@ const HomePage = () => (
         </div>
       </div>
       <div className="footer-bottom">
- <p>
-          © {new Date().getFullYear()} Farm IT. All rights reserved.
-        </p>
+        <p>© {new Date().getFullYear()} Farm IT. All rights reserved.</p>
       </div>
     </footer>
   </div>

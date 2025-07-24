@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import API from "../../API";
 import { toast } from "react-toastify";
 import "bootstrap/dist/css/bootstrap.min.css";
+import Navbar from "../Navbar/Navbar";
 
 const Issue = () => {
   const { userType } = useParams();
@@ -38,7 +39,8 @@ const Issue = () => {
 
   return (
     <>
-      <div className="container py-5">
+      <Navbar UserType={"farmer"} />
+      <div style={{marginTop:"100px"}} className=" py-5">
         <div
           className="card p-4 shadow"
           style={{

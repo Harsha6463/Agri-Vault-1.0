@@ -92,7 +92,7 @@ const UserProfile = () => {
   if (!user) return <div className="text-center mt-5">Loading...</div>;
 
   return (
-    <div className="profile-page">
+    <div style={{marginTop:"100px"}} className="profile-page">
       <Navbar UserType={user.role} />
       <div className=" min-vh-100 d-flex justify-content-center align-items-center">
         <div

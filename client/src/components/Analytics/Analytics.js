@@ -135,7 +135,7 @@ const Analytics = () => {
   return (
     <>
       <Navbar UserType={"investor"} /> 
-      <div className="container">
+      <div style={{marginTop:"130px"}}>
         <h2 className="title">Transaction Analytics</h2>
         <div className="chartContainer">
           <Bar data={chartData} options={chartOptions} />

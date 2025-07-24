@@ -28,7 +28,7 @@ const AdminIssuesDashboard = () => {
       <Navbar UserType={"admin"} />
       <div className="admin-issues-dashboard">
         <div className="issues-dashboard-content">
-          <h1 className="title" style={{ marginTop: "100px" }}>
+          <h1 className="title" style={{ marginTop: "120px" }}>
             Admin Issues Dashboard
           </h1>
 

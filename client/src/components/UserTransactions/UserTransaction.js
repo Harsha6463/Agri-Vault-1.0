@@ -31,7 +31,7 @@ const TransactionsPage = () => {
   return (
     <div className="transactions-page">
       <Navbar UserType={"admin"} />
-      <h1 style={{marginTop:"80px"}} className="title">Transactions History</h1>
+      <h1 style={{marginTop:"120px"}} className="title">Transactions History</h1>
       {loading && <p className="loading">Loading...</p>}
       {error && <p className="loading" style={{ color: 'red' }}>{error}</p>}
       {transactions && transactions.length > 0 ? (

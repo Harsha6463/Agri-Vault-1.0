@@ -1,5 +1,5 @@
 .transactions-page {
-  padding: 30px;
+  padding: 0; /* Removed outer padding */
   text-align: center;
 }
 
@@ -7,7 +7,7 @@
   font-size: 2.8rem;
   font-weight: bold;
   color: #222;
-  margin-bottom: 20px;
+  margin: 20px 0;
 }
 
 .loading,
@@ -39,14 +39,16 @@
 
 .transactions-table-container {
   overflow-x: auto;
-  margin: 20px auto;
+  margin: 0;
+  padding: 0;
+  width: 100vw;              /* Full viewport width */
+  box-sizing: border-box;
 }
 
 .transactions-table {
   width: 100%;
   border-collapse: collapse;
-  border-radius: 10px;
-  overflow: hidden;
+  border-radius: 0;          /* Flush edges */
   background-color: white;
   box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
 }
@@ -63,7 +65,7 @@
 .transactions-table td {
   padding: 16px;
   text-align: left;
-  font-size: 18px; 
+  font-size: 18px;
   color: #333;
 }
 
@@ -83,21 +85,18 @@
   display: inline-block;
   text-align: center;
   width: 130px;
- 
 }
 
 .status.investment {
-
-  color:  rgb(11, 29, 231);
+  color: rgb(11, 29, 231);
   padding: 10px;
   font-size: 18px;
 }
 
 .status.repayment {
- 
   color: #28a745;
-   padding: 10px;
-   font-size: 18px; 
+  padding: 10px;
+  font-size: 18px;
 }
 
 .view-btn,
@@ -143,4 +142,10 @@
     font-size: 0.9rem;
     padding: 8px 16px;
   }
+}
+
+/* Optional: Remove Bootstrap container side padding if using one */
+.container {
+  padding-left: 0;
+  padding-right: 0;
 }

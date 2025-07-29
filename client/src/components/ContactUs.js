@@ -14,6 +14,7 @@ const ContactUs = () => {
     e.preventDefault();
 
     if (!name || !email || !subject || !message) {
+  
       toast.error("Please fill in all fields.");
       return;
     }
@@ -85,12 +86,11 @@ const ContactUs = () => {
                             </svg>
                           </div>
                           <div>
-                            <h3 className="mb-3 text-white">Address</h3>
+                            <h3 className="me-4 text-white">Address</h3>
                             <address className="text-white">Plat-No:123-23, Cyber-Towers, Hi-Tech City, HYD</address>
                           </div>
                         </div>
-
-                
+                        
                         <div className="d-flex mb-4">
                           <div style={{ marginLeft: "10px" }} className="me-4 text-primary">
                             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" className="bi bi-telephone-outbound" viewBox="0 0 16 16">
@@ -110,14 +110,13 @@ const ContactUs = () => {
                             </svg>
                           </div>
                           <div>
-                            <h3 className="mb-3 text-white">Email</h3>
+                            <h3 className="me-4 text-white">Email</h3>
                             <p className="text-white">farmit@farmconnect.com</p>
                           </div>
                         </div>
                       </div>
                     </div>
 
-                
                     <div className="col-12 col-lg-6">
                       <div className="card border-0 shadow-sm h-100">
                         <div className="card-body">

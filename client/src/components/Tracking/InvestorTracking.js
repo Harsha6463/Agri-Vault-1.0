@@ -19,7 +19,6 @@ import {
   FiArrowUpRight,
   FiActivity,
   FiAlertCircle,
-  FiSprout,
   FiFilter,
   FiCreditCard,
   FiFeather

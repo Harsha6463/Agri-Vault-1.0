@@ -123,7 +123,7 @@ const AdminLoansDashboard = () => {
 
       return matchesSearch && matchesFilter;
     });
-  }, [loans, searchTerm, activeFilter]);
+  }, [loans, searchTerm, activeFilter, getStatusCategory]);
 
   const filters = [
     { label: "All", count: totalLoans },

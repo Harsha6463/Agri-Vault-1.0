@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import "./FarmerDashboard.css";
 import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
 import API from "../../../API";
@@ -134,7 +134,7 @@ const FarmerDashboard = () => {
   }, [currentLocation.pathname]);
 
   // FETCH WEATHER USING GPS COORDINATES
-  const fetchWeather = async (latitude, longitude) => {
+  const fetchWeather = useCallback(async (latitude, longitude) => {
     try {
       setWeatherLoading(true);
       setWeatherError("");
@@ -155,7 +155,7 @@ const FarmerDashboard = () => {
     } finally {
       setWeatherLoading(false);
     }
-  };
+  }, []);
 
   // REFRESH WEATHER WITH A 3-SECOND LOADING ANIMATION
   const handleWeatherRefresh = async () => {
@@ -182,7 +182,7 @@ const FarmerDashboard = () => {
   };
 
   // GET CURRENT LOCATION
-  const getCurrentLocation = () => {
+  const getCurrentLocation = useCallback(() => {
     setLocationLoading(true);
     setLocationError("");
 
@@ -251,11 +251,11 @@ const FarmerDashboard = () => {
         maximumAge: 0,
       }
     );
-  };
+  }, [fetchWeather]);
 
   useEffect(() => {
     getCurrentLocation();
-  }, []);
+  }, [getCurrentLocation]);
   // AUTOMATIC WEATHER REFRESH EVERY 15 MINUTES
 useEffect(() => {
   if (!locationData) return;
@@ -268,7 +268,7 @@ useEffect(() => {
   }, 15 * 60 * 1000);
 
   return () => clearInterval(weatherInterval);
-}, [locationData]);
+}, [locationData, fetchWeather]);
 
   const handleLogout = () => {
     localStorage.removeItem("token");

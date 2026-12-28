@@ -39,6 +39,42 @@ const formatCurrency = (amount) =>
 const normalizeStatus = (status) =>
   String(status || "pending").toLowerCase().trim();
 
+// GET INVESTORS
+const getInvestors = (loan) => {
+  if (!Array.isArray(loan?.investors)) return [];
+
+  return loan.investors.map((item) => {
+    const investor =
+      item?.investor && typeof item.investor === "object"
+        ? item.investor
+        : {
+            _id: item?.investor,
+            name: "Investor",
+          };
+
+    return {
+      ...item,
+      investor,
+      amount: Number(item?.amount) || 0,
+    };
+  });
+};
+
+// GET INVESTMENT AMOUNT
+const getInvestmentAmount = (loan) => {
+  const investors = getInvestors(loan);
+
+  if (investors.length > 0) {
+    return investors.reduce(
+      (sum, investor) =>
+        sum + Math.abs(Number(investor.amount) || 0),
+      0
+    );
+  }
+
+  return Math.abs(Number(loan?.amount) || 0);
+};
+
 const AdminVerifyInvestments = () => {
   const [investments, setInvestments] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -79,28 +115,7 @@ const AdminVerifyInvestments = () => {
     getPendingLoans();
   }, [getPendingLoans]);
 
-  // GET INVESTORS
-  const getInvestors = (loan) => {
-    if (!Array.isArray(loan?.investors)) return [];
-
-    return loan.investors.map((item) => {
-      const investor =
-        item?.investor && typeof item.investor === "object"
-          ? item.investor
-          : {
-              _id: item?.investor,
-              name: "Investor",
-            };
-
-      return {
-        ...item,
-        investor,
-        amount: Number(item?.amount) || 0,
-      };
-    });
-  };
-
-  // GET FIRST INVESTOR FOR EXISTING LOAN-BASED ACTIONS
+  // GET FIRST INVESTOR
   const getInvestor = (loan) => {
     return getInvestors(loan)[0]?.investor || {};
   };
@@ -123,22 +138,6 @@ const AdminVerifyInvestments = () => {
 
   const getFarmName = (loan) =>
     loan.farm?.name || loan.farmName || "Unnamed Farm";
-
-  // INVESTMENT AMOUNT
-  // Handle negative stored values without displaying negative contributions.
-  const getInvestmentAmount = (loan) => {
-    const investors = getInvestors(loan);
-
-    if (investors.length > 0) {
-      return investors.reduce(
-        (sum, investor) =>
-          sum + Math.abs(Number(investor.amount) || 0),
-        0
-      );
-    }
-
-    return Math.abs(Number(loan?.amount) || 0);
-  };
 
   // ACTION LOADING
   const setActionState = (loanId, action, value) => {
@@ -234,7 +233,6 @@ const AdminVerifyInvestments = () => {
 
       const updatedLoan = response.data?.loan;
 
-      // UPDATE STATUS IMMEDIATELY AFTER SUCCESSFUL API RESPONSE
       setInvestments((prev) =>
         prev.map((item) =>
           item._id === loanId
@@ -247,7 +245,6 @@ const AdminVerifyInvestments = () => {
         )
       );
 
-      // UPDATE OPEN DETAILS MODAL IF IT BELONGS TO THIS INVESTMENT
       setSelectedInvestment((prev) =>
         prev && prev._id === loanId
           ? {
@@ -259,7 +256,6 @@ const AdminVerifyInvestments = () => {
       );
 
       toast.success("Investment credited successfully!");
-
     } catch (error) {
       console.error("Credit error:", error);
 
@@ -336,7 +332,9 @@ const AdminVerifyInvestments = () => {
           .join(" ");
 
         const investorEmails = getInvestors(loan)
-          .map((item) => (item.investor.email || "").toLowerCase())
+          .map((item) =>
+            (item.investor.email || "").toLowerCase()
+          )
           .join(" ");
 
         const farmName = getFarmName(loan).toLowerCase();
@@ -396,6 +394,7 @@ const AdminVerifyInvestments = () => {
     };
   };
 
+  // CLEAR FILTERS
   const clearFilters = () => {
     setSearch("");
     setActiveFilter("all");

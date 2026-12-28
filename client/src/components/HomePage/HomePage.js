@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from "react";
 import {
-  FaTractor, FaSeedling, FaHandshake, FaIndustry,
+  FaTractor, FaSeedling, FaHandshake,
   FaUsers, FaRegChartBar, FaLeaf, FaBullhorn,
   FaEnvelope, FaPhone, FaMapMarkerAlt,
   FaFacebookF, FaTwitter, FaInstagram, FaWhatsapp,
   FaArrowRight, FaArrowUp, FaCheckCircle, FaShieldAlt,
-  FaChartLine, FaCoins, FaGlobe, FaWater,
-  FaMobileAlt, FaCloudSun, FaBars, FaTimes,
+  FaChartLine, FaCoins,
+  FaMobileAlt, FaBars, FaTimes,
   FaQuoteLeft, FaChevronDown, FaLock,
   FaFileAlt, FaShoppingBasket, FaWallet,
   FaLightbulb, FaHeadset, FaStar

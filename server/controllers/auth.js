@@ -92,7 +92,7 @@ class AuthController {
     if (global.otpStore[email]) {
       const { otp, timestamp } = global.otpStore[email];
       const currentTime = Date.now();
-      const expiryTime = 2 * 60 * 1000; 
+      const expiryTime = 1 * 60 * 1000; 
 
       if (currentTime - timestamp < expiryTime) {
         return res

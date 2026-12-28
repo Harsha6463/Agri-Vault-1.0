@@ -1,107 +1,1182 @@
-.admin-loans-wrapper {
-  padding: 0; /* Removed outer gap */
-  min-height: 100vh;
 
-}
+/* ==========================================
+   AGRIVAULT - MODERN ADMIN LOAN DASHBOARD
+   PREMIUM FINTECH + AGRICULTURE UI
+   CLEANED + ENHANCED TYPOGRAPHY
+========================================== */
 
-.loans-dashboard-container {
-  width: 100vw;
-  margin: 0;
+* {
   box-sizing: border-box;
 }
 
-.dashboard-heading {
-  font-size: 2rem;
-  font-weight: bold;
-  text-align: center;
-  color: #2e7d32;
-  margin: 20px 0;
+.agri-admin-page {
+  min-height: 100vh;
+  padding: 105px 0 45px;
+  background:
+    radial-gradient(circle at 5% 0%, rgba(91, 141, 190, 0.09), transparent 28%),
+    radial-gradient(circle at 95% 25%, rgba(88, 169, 151, 0.08), transparent 28%),
+    #f5f7fa;
+  color: #263548;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 15px;
 }
 
-.dashboard-loading-text,
-.dashboard-no-loans {
-  text-align: center;
-  font-size: 1.2rem;
-  color: #888;
-  margin-top: 30px;
+.agri-admin-container {
+  width: 92%;
+  max-width: 1500px;
+  margin: 0 auto;
 }
 
-.loan-table-container {
-  overflow-x: auto;
-  margin-top: 20px;
-  width: 100vw;
+/* ==========================================
+   HEADER
+========================================== */
+
+.agri-dashboard-header {
+  position: relative;
+  overflow: hidden;
+  padding: 34px 36px;
+  margin-bottom: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  background: linear-gradient(
+    115deg,
+    #263f68 0%,
+    #365e83 34%,
+    #477f8a 68%,
+    #559b89 100%
+  );
+  box-shadow: 0 12px 30px rgba(38, 63, 104, 0.12);
 }
 
-.loan-table {
-  width: 100%;
-  border-collapse: collapse;
-  background-color: #fff;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+.agri-dashboard-header::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  right: -80px;
+  top: -195px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 28px rgba(255, 255, 255, 0.035),
+    0 0 0 58px rgba(255, 255, 255, 0.025);
+  pointer-events: none;
 }
 
-.loan-table th,
-.loan-table td {
-  padding: 16px 20px;
-  text-align: left;
-  border-bottom: 1px solid #eee;
-  font-size: 20px;
+.agri-dashboard-header::after {
+  content: "";
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  right: 200px;
+  bottom: -160px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 50%;
+  pointer-events: none;
 }
 
-.loan-table th {
-  background: linear-gradient(to right, #2e7d32, #66bb6a);
-  color: white;
-  font-weight: 900;
-  position: sticky;
-  top: 0;
+.agri-header-content {
+  position: relative;
   z-index: 1;
 }
 
-.loan-table td {
-  color: #333;
+.agri-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 24px;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 14px;
+  font-weight: 400;
 }
 
-.loan-status {
+.agri-breadcrumb strong {
+  color: #fff;
   font-weight: 600;
+}
+
+.agri-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.agri-title-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.13);
+  font-size: 23px;
+}
+
+.agri-title-row h1 {
+  margin: 0;
+  color: #fff;
+  font-size: 35px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+}
+
+.agri-title-row p {
+  max-width: 620px;
+  margin: 10px 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+.agri-refresh-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.agri-refresh-btn:hover {
+  background: #fff;
+  color: #365e83;
+  transform: translateY(-2px);
+}
+
+.agri-refresh-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.agri-refresh-btn > span {
+  font-size: 21px;
+  line-height: 1;
+}
+
+.refresh-spinning {
+  animation: agri-spin 0.8s linear infinite;
+}
+
+@keyframes agri-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
+   STATISTICS CARDS - FIVE CARDS
+========================================== */
+
+.agri-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.agri-stat-card {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  padding: 24px 22px 19px;
+  border: 1px solid #e8edf3;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(35, 54, 76, 0.035);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.agri-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(35, 54, 76, 0.075);
+}
+
+.agri-stat-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+}
+
+.total-stat::before {
+  background: linear-gradient(90deg, #5278bd, #8ba8dc);
+}
+
+.amount-stat::before {
+  background: linear-gradient(90deg, #3193a7, #83c6cf);
+}
+
+.approved-stat::before {
+  background: linear-gradient(90deg, #359c79, #8bcbb0);
+}
+
+.pending-stat::before {
+  background: linear-gradient(90deg, #d69b49, #efd09a);
+}
+
+.credited-stat::before {
+  background: linear-gradient(90deg, #3193a7, #83c6cf);
+}
+
+.pending-loan-stat::before {
+  background: linear-gradient(90deg, #d69b49, #efd09a);
+}
+
+.agri-stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.agri-stat-label {
+  color: #69788b;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.agri-stat-card h2 {
+  margin: 16px 0 6px;
+  color: #263e59;
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+  overflow-wrap: anywhere;
+}
+
+.amount-stat h2 {
+  font-size: clamp(23px, 1.9vw, 29px);
+}
+
+.agri-stat-card p {
+  margin: 0;
+  color: #929eac;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.agri-stat-icon {
+  flex-shrink: 0;
+  width: 43px;
+  height: 43px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  background: #edf2fb;
+  color: #5278bd;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.amount-stat .agri-stat-icon {
+  background: #eaf5f7;
+  color: #3193a7;
+}
+
+.approved-stat .agri-stat-icon {
+  background: #eaf5ef;
+  color: #359c79;
+}
+
+.pending-stat .agri-stat-icon,
+.pending-loan-stat .agri-stat-icon {
+  background: #fbf3e7;
+  color: #c58c3e;
+}
+
+.credited-stat .agri-stat-icon {
+  background: #eaf5f7;
+  color: #3193a7;
+}
+
+.agri-stat-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 19px;
+  padding-top: 13px;
+  border-top: 1px solid #edf0f4;
+  color: #7e8b9a;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.stat-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.green-dot {
+  background: #359c79;
+}
+
+.blue-dot {
+  background: #5278bd;
+}
+
+.orange-dot {
+  background: #d69b49;
+}
+
+/* ==========================================
+   LOANS PANEL
+========================================== */
+
+.agri-loans-panel {
+  overflow: hidden;
+  border: 1px solid #e7edf3;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 5px 22px rgba(35, 54, 76, 0.035);
+}
+
+.agri-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 25px 26px 21px;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.agri-panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.agri-panel-heading-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #e0ebf2;
+  border-radius: 11px;
+  background: #edf5f8;
+  color: #477f8a;
+  font-size: 20px;
+}
+
+.agri-panel-heading h2 {
+  margin: 0;
+  color: #2d4359;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.agri-panel-header p {
+  margin: 8px 0 0 51px;
+  color: #8794a2;
+  font-size: 14px;
+}
+
+.agri-total-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid #dcebe3;
+  border-radius: 8px;
+  background: #f1f7f4;
+  color: #477e66;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.agri-total-indicator span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #48a47e;
+}
+
+/* ==========================================
+   SEARCH AND FILTERS
+========================================== */
+
+.agri-loan-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 25px;
+  background: #fafbfd;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.agri-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 340px;
+  max-width: 100%;
+  padding: 0 13px;
+  height: 47px;
+  border: 1px solid #e1e8ef;
+  border-radius: 9px;
+  background: #fff;
+  transition: 0.2s ease;
+}
+
+.agri-search-box:focus-within {
+  border-color: #6598a8;
+  box-shadow: 0 0 0 3px rgba(71, 127, 138, 0.09);
+}
+
+.agri-search-box > span {
+  color: #7796a5;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.agri-search-box input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #344b60;
+  font-size: 14px;
+}
+
+.agri-search-box input::placeholder {
+  color: #a0abb7;
+}
+
+.agri-clear-search {
+  border: none;
+  background: transparent;
+  color: #8493a2;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.agri-filter-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.agri-filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 13px;
+  border: 1px solid #e8edf2;
+  border-radius: 8px;
+  background: #fff;
+  color: #718093;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.agri-filter-btn span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: #f0f3f7;
+  font-size: 12px;
+}
+
+.agri-filter-btn:hover {
+  border-color: #cbdde2;
+  background: #f1f7f8;
+  color: #477f8a;
+}
+
+.agri-filter-btn.active {
+  border-color: #c7dce2;
+  background: #eaf3f5;
+  color: #3d7583;
+}
+
+/* ==========================================
+   TABLE
+========================================== */
+
+.agri-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.agri-loan-table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.agri-loan-table thead {
+  background: #f5f7fa;
+}
+
+.agri-loan-table th {
+  padding: 18px 19px;
+  color: #718093;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.45px;
+  white-space: nowrap;
+}
+
+.agri-loan-table td {
+  padding: 20px 19px;
+  border-bottom: 1px solid #edf1f5;
+  color: #46576a;
+  font-size: 15px;
+  font-weight: 400;
+  vertical-align: middle;
+}
+
+.agri-loan-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.agri-loan-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.agri-loan-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* FARM DETAILS */
+
+.agri-farm-cell {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 155px;
+}
+
+.agri-farm-avatar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #e2ece6;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #eaf4ee, #f2f7f3);
+  font-size: 20px;
+}
+
+.agri-farm-cell strong {
+  display: block;
+  max-width: 180px;
+  overflow: hidden;
+  color: #304a40;
+  font-size: 15px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agri-farm-cell span {
+  display: block;
+  margin-top: 5px;
+  color: #94a0ad;
+  font-size: 13px;
+}
+
+.agri-loan-id {
+  display: inline-block;
+  max-width: 145px;
+  overflow: hidden;
+  color: #708094;
+  font-family: monospace;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agri-amount {
+  color: #317b69;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.agri-interest,
+.agri-duration {
+  display: block;
+  color: #40566a;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.agri-cell-subtext {
+  display: block;
+  margin-top: 5px;
+  color: #9aa6b2;
+  font-size: 13px;
+}
+
+/* ==========================================
+   STATUS BADGES
+========================================== */
+
+.agri-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 500;
   text-transform: capitalize;
+  white-space: nowrap;
 }
 
-.loan-status.credited {
-  color: #0f76eb;
+.agri-status-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
 }
 
-.loan-status.completed {
-  color: #28a745;
+.agri-status-badge.approved {
+  border-color: #cce6d5;
+  background: #edf7f0;
+  color: #39835a;
 }
 
-.loan-status.pending {
-  color: #ef6c00;
+.agri-status-badge.pending {
+  border-color: #f0dfbd;
+  background: #fbf5e9;
+  color: #a97c36;
 }
 
-.loan-status.rejected {
-  color: #c62828;
+.agri-status-badge.rejected {
+  border-color: #efd3d3;
+  background: #faf0f0;
+  color: #b75d5d;
 }
 
-.loan-table tbody tr:nth-child(odd) {
-  background-color: #fefefe;
+.agri-status-badge.active {
+  border-color: #d3e0f0;
+  background: #edf3fa;
+  color: #5379a9;
 }
 
-.loan-table tbody tr:nth-child(even) {
-  background-color: #f0fdf4;
+.agri-status-badge.completed {
+  border-color: #bbf7d0;
+  background: #dcfce7;
+  color: #15803d;
 }
 
-.loan-table tbody tr:hover {
-  background-color: #e8f5e9;
-  transition: background-color 0.2s ease-in-out;
+.agri-status-badge.defaulted {
+  border-color: #edd5df;
+  background: #f9eff3;
+  color: #a85d79;
 }
 
-@media screen and (max-width: 768px) {
-  .loan-table th,
-  .loan-table td {
-    padding: 10px 12px;
+.agri-status-badge.verified {
+  border-color: #ddd6fe;
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.agri-status-badge.credited {
+  border-color: #bae6fd;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.agri-status-badge.debited {
+  border-color: #eedbc9;
+  background: #f9f2eb;
+  color: #a77a54;
+}
+
+/* ==========================================
+   TABLE FOOTER
+========================================== */
+
+.agri-table-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 25px;
+  border-top: 1px solid #edf1f5;
+  background: #fafbfd;
+  color: #8794a2;
+  font-size: 14px;
+}
+
+.agri-table-footer strong {
+  color: #405c50;
+}
+
+.agri-secure-label {
+  color: #648879;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ==========================================
+   LOADING STATE
+========================================== */
+
+.agri-loading-state {
+  min-height: 310px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  text-align: center;
+}
+
+.agri-loader {
+  width: 39px;
+  height: 39px;
+  margin-bottom: 18px;
+  border: 4px solid #e6edf1;
+  border-top-color: #477f8a;
+  border-radius: 50%;
+  animation: agri-spin 0.8s linear infinite;
+}
+
+.agri-loading-state h3 {
+  margin: 0 0 7px;
+  color: #405a70;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.agri-loading-state p {
+  color: #929eaa;
+  font-size: 15px;
+}
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.agri-empty-state {
+  min-height: 310px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.agri-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 75px;
+  height: 75px;
+  margin-bottom: 16px;
+  border: 1px solid #e3ece8;
+  border-radius: 23px;
+  background: #edf4f1;
+  font-size: 33px;
+}
+
+.agri-empty-state h3 {
+  margin: 0 0 9px;
+  color: #344e60;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.agri-empty-state p {
+  max-width: 380px;
+  margin: 0;
+  color: #8b99a6;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.agri-reset-btn {
+  margin-top: 19px;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #426f80;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.agri-reset-btn:hover {
+  background: #31586b;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.agri-dashboard-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 0 5px;
+  color: #8d9aa7;
+  font-size: 13px;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1200px) {
+  .agri-stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .agri-loan-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .agri-search-box {
+    width: 100%;
+  }
+}
+
+@media (max-width: 650px) {
+  .agri-admin-page {
+    padding-top: 90px;
+  }
+
+  .agri-admin-container {
+    width: 94%;
+  }
+
+  .agri-dashboard-header {
+    padding: 24px 19px;
+    border-radius: 15px;
+  }
+
+  .agri-title-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .agri-title-row h1 {
+    font-size: 27px;
+  }
+
+  .agri-title-row p {
     font-size: 14px;
   }
 
-  .dashboard-heading {
-    font-size: 1.5rem;
+  .agri-refresh-btn {
+    width: 100%;
   }
+
+  .agri-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .agri-stat-card {
+    padding: 17px 13px 14px;
+  }
+
+  .agri-stat-card h2 {
+    font-size: 27px;
+  }
+
+  .amount-stat h2 {
+    font-size: 19px;
+  }
+
+  .agri-stat-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+  }
+
+  .agri-stat-label {
+    font-size: 13px;
+  }
+
+  .agri-stat-card p {
+    font-size: 12px;
+  }
+
+  .agri-stat-bottom {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .agri-panel-header {
+    align-items: flex-start;
+    padding: 19px 15px;
+  }
+
+  .agri-panel-heading h2 {
+    font-size: 19px;
+  }
+
+  .agri-panel-header p {
+    margin-left: 0;
+    font-size: 13px;
+  }
+
+  .agri-total-indicator {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+
+  .agri-loan-toolbar {
+    padding: 16px 13px;
+  }
+
+  .agri-search-box input {
+    font-size: 13px;
+  }
+
+  .agri-filter-group {
+    width: 100%;
+    gap: 5px;
+  }
+
+  .agri-filter-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 8px 5px;
+    font-size: 11px;
+  }
+
+  .agri-filter-btn span {
+    font-size: 11px;
+  }
+
+  .agri-table-footer {
+    padding: 15px;
+    font-size: 12px;
+  }
+
+  .agri-secure-label {
+    font-size: 12px;
+  }
+
+  .agri-dashboard-footer {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  .agri-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .agri-stat-card h2 {
+    font-size: 27px;
+  }
+
+  .agri-panel-header {
+    flex-direction: column;
+  }
+}
+
+/* ==========================================
+   STATISTICS CARDS - SIX CARDS
+========================================== */
+
+.agri-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.agri-stat-card {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  padding: 24px 22px 19px;
+  border: 1px solid #e8edf3;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(35, 54, 76, 0.035);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.agri-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(35, 54, 76, 0.075);
+}
+
+.agri-stat-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+}
+
+.total-stat::before {
+  background: linear-gradient(90deg, #5278bd, #8ba8dc);
+}
+
+.amount-stat::before {
+  background: linear-gradient(90deg, #3193a7, #83c6cf);
+}
+
+.approved-stat::before {
+  background: linear-gradient(90deg, #359c79, #8bcbb0);
+}
+
+.pending-stat::before,
+.pending-loan-stat::before {
+  background: linear-gradient(90deg, #d69b49, #efd09a);
+}
+
+.credited-stat::before {
+  background: linear-gradient(90deg, #3193a7, #83c6cf);
+}
+
+.verified-stat::before {
+  background: linear-gradient(90deg, #8b5cf6, #c084fc);
+}
+
+.agri-stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.agri-stat-label {
+  color: #69788b;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.agri-stat-card h2 {
+  margin: 16px 0 6px;
+  color: #263e59;
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+  overflow-wrap: anywhere;
+}
+
+.amount-stat h2 {
+  font-size: clamp(23px, 1.9vw, 29px);
+}
+
+.agri-stat-card p {
+  margin: 0;
+  color: #929eac;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.agri-stat-icon {
+  flex-shrink: 0;
+  width: 43px;
+  height: 43px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  background: #edf2fb;
+  color: #5278bd;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.amount-stat .agri-stat-icon,
+.credited-stat .agri-stat-icon {
+  background: #eaf5f7;
+  color: #3193a7;
+}
+
+.approved-stat .agri-stat-icon {
+  background: #eaf5ef;
+  color: #359c79;
+}
+
+.pending-stat .agri-stat-icon,
+.pending-loan-stat .agri-stat-icon {
+  background: #fbf3e7;
+  color: #c58c3e;
+}
+
+.verified-stat .agri-stat-icon {
+  background: rgba(139, 92, 246, 0.12);
+  color: #8b5cf6;
+}
+
+.agri-stat-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 19px;
+  padding-top: 13px;
+  border-top: 1px solid #edf0f4;
+  color: #7e8b9a;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.stat-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.green-dot {
+  background: #359c79;
+}
+
+.blue-dot {
+  background: #5278bd;
+}
+
+.orange-dot {
+  background: #d69b49;
+}
+
+.purple-dot {
+  background: #8b5cf6;
 }

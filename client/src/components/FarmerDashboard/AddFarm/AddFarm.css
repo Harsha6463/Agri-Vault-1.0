@@ -1,0 +1,1496 @@
+
+/* =========================================
+   MODERN AGRICULTURAL DASHBOARD
+   PREMIUM GREEN AND WHITE THEME
+========================================= */
+
+.modern-farm-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #f5f8f3;
+  color: #203528;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  overflow-x: clip;
+}
+
+.modern-farm-page * {
+  box-sizing: border-box;
+}
+
+.modern-farm-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 100px 5% 35px;
+}
+
+/* =========================================
+   WELCOME BANNER
+========================================= */
+
+.modern-welcome-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 270px;
+  padding: 38px 48px;
+  border-radius: 22px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(173, 223, 146, 0.22),
+      transparent 30%
+    ),
+    linear-gradient(115deg, #143e2b, #205d39 65%, #32784a);
+  color: #ffffff;
+  box-shadow: 0 12px 35px rgba(27, 79, 48, 0.12);
+}
+
+.modern-welcome-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.modern-welcome-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #d6f2d6;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.modern-welcome-content h1 {
+  margin: 19px 0 10px;
+  font-size: clamp(28px, 3vw, 39px);
+  line-height: 1.2;
+  font-weight: 750;
+  color: #ffffff;
+}
+
+.modern-welcome-content h1 span {
+  color: #a9e78d;
+}
+
+.modern-welcome-content > p {
+  max-width: 570px;
+  margin: 0;
+  color: #d2e4d5;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.modern-welcome-date {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 19px;
+  color: #d9eddd;
+  font-size: 12px;
+}
+
+.modern-welcome-bottom {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 22px;
+}
+
+.modern-welcome-bottom-icon {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(183, 232, 159, 0.16);
+  color: #c6f2a8;
+  font-size: 19px;
+}
+
+.modern-welcome-bottom div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.modern-welcome-bottom strong {
+  font-size: 12px;
+  color: #ffffff;
+}
+
+.modern-welcome-bottom span {
+  font-size: 11px;
+  color: #c5dfcb;
+}
+
+/* BANNER ART */
+
+.modern-welcome-art {
+  position: relative;
+  width: 330px;
+  height: 230px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.welcome-art-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(205, 240, 191, 0.2);
+}
+
+.welcome-art-circle-one {
+  width: 205px;
+  height: 205px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.welcome-art-circle-two {
+  width: 155px;
+  height: 155px;
+  background: rgba(188, 231, 166, 0.1);
+}
+
+.welcome-art-icon {
+  position: relative;
+  z-index: 2;
+  font-size: 105px;
+  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.15));
+}
+
+.welcome-art-leaf {
+  position: absolute;
+  z-index: 3;
+  font-size: 31px;
+}
+
+.leaf-one {
+  top: 20px;
+  right: 65px;
+  transform: rotate(25deg);
+}
+
+.leaf-two {
+  left: 40px;
+  bottom: 48px;
+  transform: rotate(-35deg);
+}
+
+.leaf-three {
+  right: 42px;
+  bottom: 55px;
+  transform: rotate(15deg);
+}
+
+.welcome-art-caption {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  padding: 10px 17px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.modern-farm-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 34px 0 24px;
+}
+
+.modern-farm-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 10px;
+  color: #89968b;
+  font-size: 12px;
+}
+
+.modern-farm-breadcrumb strong {
+  color: #287544;
+  font-weight: 650;
+}
+
+.modern-farm-page-header h2 {
+  margin: 0;
+  color: #1b3928;
+  font-size: 27px;
+  font-weight: 750;
+}
+
+.modern-farm-page-header p {
+  margin: 7px 0 0;
+  color: #819087;
+  font-size: 13px;
+}
+
+.modern-back-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 17px;
+  border: 1px solid #dce8dc;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #2e6740;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.modern-back-button:hover {
+  background: #edf6ed;
+  border-color: #b6d5b9;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   STATISTICS CARDS
+========================================= */
+
+.modern-farm-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.modern-farm-stat-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 115px;
+  padding: 21px;
+  border: 1px solid #e8eee7;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(37, 72, 43, 0.035);
+  overflow: hidden;
+  transition: 0.25s ease;
+}
+
+.modern-farm-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 24px rgba(37, 72, 43, 0.075);
+}
+
+.modern-stat-icon {
+  width: 49px;
+  height: 49px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  font-size: 21px;
+}
+
+.stat-icon-green {
+  background: #e9f6e9;
+  color: #278348;
+}
+
+.stat-icon-blue {
+  background: #edf3fc;
+  color: #4a7fbd;
+}
+
+.stat-icon-orange {
+  background: #fff4e6;
+  color: #db963e;
+}
+
+.modern-stat-info {
+  min-width: 0;
+}
+
+.modern-stat-info > span {
+  display: block;
+  color: #829087;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.modern-stat-info h3 {
+  margin: 5px 0 3px;
+  color: #243d2d;
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.modern-stat-info small {
+  color: #9aa69d;
+  font-size: 10px;
+}
+
+.modern-stat-corner {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  color: #a5c6a9;
+  font-size: 17px;
+}
+
+.modern-stat-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #edf3ed;
+}
+
+.modern-stat-progress div {
+  height: 100%;
+  background: #4d9c65;
+  transition: width 0.3s ease;
+}
+
+/* =========================================
+   MAIN CONTENT LAYOUT
+========================================= */
+
+.modern-farm-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: 23px;
+}
+
+.modern-farm-main {
+  min-width: 0;
+}
+
+.modern-farm-form-card {
+  padding: 29px;
+  border: 1px solid #e7eee6;
+  border-radius: 17px;
+  background: #ffffff;
+  box-shadow: 0 5px 22px rgba(34, 73, 41, 0.04);
+}
+
+/* =========================================
+   FORM HEADER
+========================================= */
+
+.modern-form-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.modern-section-label {
+  color: #3e8a53;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+}
+
+.modern-form-heading h2 {
+  margin: 9px 0 6px;
+  color: #203a2a;
+  font-size: 23px;
+  font-weight: 750;
+}
+
+.modern-form-heading p {
+  margin: 0;
+  color: #8b998e;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.modern-form-heading-icon {
+  width: 53px;
+  height: 53px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #edf6ec;
+  color: #438b51;
+  font-size: 24px;
+}
+
+/* =========================================
+   PROGRESS
+========================================= */
+
+.modern-progress-container {
+  margin: 27px 0 22px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #f6faf5;
+}
+
+.modern-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 11px;
+  font-size: 11px;
+}
+
+.modern-progress-heading span {
+  color: #697a6d;
+  font-weight: 600;
+}
+
+.modern-progress-heading strong {
+  color: #36864b;
+}
+
+.modern-progress-track {
+  height: 7px;
+  border-radius: 20px;
+  background: #e3ece1;
+  overflow: hidden;
+}
+
+.modern-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #4b9c5d, #8ac77d);
+  transition: width 0.35s ease;
+}
+
+/* =========================================
+   VERIFICATION BANNER
+========================================= */
+
+.modern-verification-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 15px;
+  margin-bottom: 28px;
+  border-radius: 12px;
+}
+
+.verification-checking {
+  background: #f0f5fb;
+  border: 1px solid #e0eaf5;
+}
+
+.verification-success {
+  background: #eff8ef;
+  border: 1px solid #dceedd;
+}
+
+.verification-pending {
+  background: #fff8ed;
+  border: 1px solid #f3e7d0;
+}
+
+.modern-verification-icon {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 18px;
+  color: #448b50;
+}
+
+.verification-pending .modern-verification-icon {
+  color: #d69a3d;
+}
+
+.verification-checking .modern-verification-icon {
+  color: #5786b7;
+}
+
+.modern-verification-banner strong {
+  display: block;
+  margin: 2px 0 5px;
+  color: #345e3d;
+  font-size: 12px;
+}
+
+.verification-pending strong {
+  color: #946d2d;
+}
+
+.verification-checking strong {
+  color: #486d91;
+}
+
+.modern-verification-banner p {
+  margin: 0;
+  color: #7e8d80;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   FORM SECTIONS
+========================================= */
+
+.modern-form-section {
+  padding: 5px 0 9px;
+}
+
+.modern-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 23px;
+}
+
+.modern-section-number {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #eaf5e9;
+  color: #39824c;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.modern-section-heading h3 {
+  margin: 0 0 5px;
+  color: #294432;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.modern-section-heading p {
+  margin: 0;
+  color: #9aa69c;
+  font-size: 11px;
+}
+
+.modern-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 17px;
+}
+
+.modern-full-width {
+  grid-column: 1 / -1;
+}
+
+.modern-form-group {
+  min-width: 0;
+}
+
+.modern-form-group label {
+  display: block;
+  margin-bottom: 9px;
+  color: #405447;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.modern-form-group label span {
+  color: #dc6666;
+}
+
+.modern-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 47px;
+  padding: 0 14px;
+  border: 1px solid #e3ebe2;
+  border-radius: 10px;
+  background: #fbfdfb;
+  transition: 0.2s ease;
+}
+
+.modern-input-wrapper > svg {
+  flex-shrink: 0;
+  color: #79a47e;
+  font-size: 16px;
+}
+
+.modern-input-wrapper:focus-within {
+  border-color: #6ba976;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(80, 151, 91, 0.08);
+}
+
+.modern-input-wrapper input,
+.modern-input-wrapper select {
+  width: 100%;
+  min-width: 0;
+  height: 45px;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #344b39;
+  font-size: 12px;
+  font-family: inherit;
+}
+
+.modern-input-wrapper input::placeholder {
+  color: #b0bbb1;
+}
+
+.modern-input-wrapper select {
+  cursor: pointer;
+}
+
+.modern-input-error {
+  border-color: #e17b7b !important;
+  background: #fffafa !important;
+}
+
+.modern-form-group textarea {
+  width: 100%;
+  min-height: 115px;
+  padding: 14px;
+  resize: vertical;
+  border: 1px solid #e3ebe2;
+  border-radius: 10px;
+  outline: none;
+  background: #fbfdfb;
+  color: #344b39;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.7;
+  transition: 0.2s ease;
+}
+
+.modern-form-group textarea::placeholder {
+  color: #b0bbb1;
+}
+
+.modern-form-group textarea:focus {
+  border-color: #6ba976;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(80, 151, 91, 0.08);
+}
+
+.modern-textarea-error {
+  border-color: #e17b7b !important;
+}
+
+.modern-error-text {
+  display: block;
+  margin-top: 7px;
+  color: #d75f5f;
+  font-size: 10px;
+}
+
+.modern-form-divider {
+  height: 1px;
+  margin: 25px 0;
+  background: #edf1ec;
+}
+
+/* =========================================
+   IMAGE UPLOAD
+========================================= */
+
+.modern-upload-area {
+  position: relative;
+  border: 1.5px dashed #bdd8bd;
+  border-radius: 13px;
+  background: #f8fcf7;
+  transition: 0.25s ease;
+}
+
+.modern-upload-area:hover {
+  border-color: #68a873;
+  background: #f2f9f1;
+}
+
+.modern-upload-area input {
+  display: none;
+}
+
+.modern-upload-area label {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 28px 15px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.modern-upload-icon {
+  width: 53px;
+  height: 53px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #e9f5e8;
+  color: #438c51;
+  font-size: 25px;
+}
+
+.modern-upload-area h4 {
+  margin: 13px 0 6px;
+  color: #36513b;
+  font-size: 14px;
+}
+
+.modern-upload-area p {
+  margin: 0 0 7px;
+  color: #859487;
+  font-size: 11px;
+}
+
+.modern-upload-area label > span {
+  color: #a1aea1;
+  font-size: 10px;
+}
+
+.modern-upload-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 16px;
+  padding: 10px 17px;
+  border-radius: 8px;
+  background: #327d47;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 650;
+  transition: 0.2s ease;
+}
+
+.modern-upload-area label:hover .modern-upload-button {
+  background: #225f35;
+}
+
+.modern-upload-error {
+  border-color: #dc7777;
+  background: #fffafa;
+}
+
+/* =========================================
+   IMAGE PREVIEW
+========================================= */
+
+.modern-image-preview-section {
+  margin-top: 22px;
+}
+
+.modern-preview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 13px;
+}
+
+.modern-preview-heading strong {
+  color: #405747;
+  font-size: 12px;
+}
+
+.modern-preview-heading span {
+  color: #438b51;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.modern-image-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.modern-image-item {
+  position: relative;
+  min-width: 0;
+  height: 125px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #edf3eb;
+}
+
+.modern-image-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modern-image-item button {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(190, 55, 55, 0.92);
+  color: #ffffff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.modern-image-item > span {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  padding: 7px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+  color: white;
+  font-size: 10px;
+}
+
+/* =========================================
+   SUBMIT AREA
+========================================= */
+
+.modern-form-submit-area {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 27px;
+  padding-top: 21px;
+  border-top: 1px solid #edf1ec;
+}
+
+.modern-secure-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8a9b8d;
+  font-size: 10px;
+}
+
+.modern-secure-note svg {
+  color: #4a945b;
+  font-size: 15px;
+}
+
+.modern-submit-button {
+  min-width: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #347f48, #438f55);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 12px rgba(48, 123, 68, 0.15);
+  transition: 0.25s ease;
+}
+
+.modern-submit-button:hover:not(:disabled) {
+  background: linear-gradient(110deg, #266638, #347c47);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 17px rgba(48, 123, 68, 0.22);
+}
+
+.modern-submit-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.modern-button-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: farmSpin 0.7s linear infinite;
+}
+
+@keyframes farmSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   RIGHT SIDEBAR
+========================================= */
+
+.modern-farm-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  min-width: 0;
+}
+
+.modern-sidebar-card {
+  padding: 20px;
+  border: 1px solid #e7eee6;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(37, 72, 43, 0.035);
+}
+
+.modern-sidebar-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.modern-sidebar-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #eaf5e9;
+  color: #448b51;
+  font-size: 18px;
+}
+
+.sidebar-icon-shield {
+  background: #eef3fb;
+  color: #6585bd;
+}
+
+.sidebar-icon-help {
+  background: #fff5e8;
+  color: #d79b48;
+}
+
+.modern-sidebar-title h3 {
+  margin: 0 0 5px;
+  color: #304936;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.modern-sidebar-title p {
+  margin: 0;
+  color: #9aa69c;
+  font-size: 10px;
+}
+
+/* GUIDE */
+
+.modern-guide-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.modern-guide-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 22px;
+}
+
+.modern-guide-item:last-child {
+  padding-bottom: 0;
+}
+
+.modern-guide-item:not(:last-child)::after {
+  position: absolute;
+  top: 35px;
+  left: 16px;
+  width: 1px;
+  height: calc(100% - 23px);
+  background: #e5ece3;
+  content: "";
+}
+
+.modern-guide-step {
+  position: relative;
+  z-index: 1;
+  width: 33px;
+  height: 33px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f1f5f0;
+  color: #839285;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.guide-completed {
+  background: #e5f5e4;
+  color: #3e8b4d;
+}
+
+.modern-guide-item strong {
+  display: block;
+  margin: 3px 0 5px;
+  color: #3d5141;
+  font-size: 11px;
+}
+
+.modern-guide-item p {
+  margin: 0;
+  color: #9ba79d;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* STATUS */
+
+.modern-sidebar-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 11px;
+  background: #f7faf6;
+}
+
+.modern-status-indicator {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-size: 17px;
+}
+
+.status-verified {
+  background: #e7f5e8;
+  color: #3c914e;
+}
+
+.status-pending {
+  background: #fff2e3;
+  color: #d59b46;
+}
+
+.modern-sidebar-status strong {
+  display: block;
+  margin: 2px 0 5px;
+  color: #405546;
+  font-size: 11px;
+}
+
+.modern-sidebar-status p {
+  margin: 0;
+  color: #94a097;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.modern-sidebar-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 15px;
+  padding: 11px 13px;
+  border: 1px solid #e2eee1;
+  border-radius: 8px;
+  background: #f5faf4;
+  color: #3d834c;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modern-sidebar-link:hover {
+  background: #eaf5e8;
+}
+
+/* =========================================
+   SECURITY CARD
+========================================= */
+
+.modern-security-card {
+  padding: 22px;
+  border-radius: 15px;
+  background: linear-gradient(140deg, #eaf5e8, #f3f9ed);
+  border: 1px solid #dcebd8;
+}
+
+.modern-security-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #40854d;
+  font-size: 20px;
+}
+
+.modern-security-card h3 {
+  margin: 15px 0 8px;
+  color: #315b39;
+  font-size: 14px;
+}
+
+.modern-security-card > p {
+  margin: 0;
+  color: #718b72;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.modern-security-footer {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid #d8e8d4;
+  color: #488350;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* =========================================
+   HELP CARD
+========================================= */
+
+.modern-help-card > p {
+  margin: -7px 0 15px;
+  color: #8b998e;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.modern-help-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 13px;
+  border: none;
+  border-radius: 9px;
+  background: #347e48;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.modern-help-button:hover {
+  background: #28663a;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.modern-farm-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 30px;
+  padding: 19px 5px;
+  border-top: 1px solid #e4ebe2;
+  color: #96a298;
+  font-size: 10px;
+}
+
+.modern-farm-footer span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.modern-farm-footer svg {
+  color: #559463;
+}
+
+/* =========================================
+   SCROLL TO TOP
+========================================= */
+
+.modern-scroll-top {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 999;
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 12px;
+  background: #347f48;
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 5px 16px rgba(37, 100, 52, 0.22);
+  transition: 0.25s ease;
+}
+
+.modern-scroll-top:hover {
+  background: #245f35;
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .modern-farm-container {
+    padding-left: 3%;
+    padding-right: 3%;
+  }
+
+  .modern-farm-layout {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 16px;
+  }
+
+  .modern-farm-form-card {
+    padding: 23px;
+  }
+
+  .modern-welcome-art {
+    width: 260px;
+  }
+}
+
+/* =========================================
+   TABLET / SMALL LAPTOP
+========================================= */
+
+@media (max-width: 850px) {
+  .modern-farm-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .modern-farm-sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .modern-welcome-banner {
+    padding: 30px;
+  }
+
+  .modern-welcome-art {
+    width: 220px;
+  }
+
+  .modern-farm-stats {
+    gap: 12px;
+  }
+
+  .modern-farm-stat-card {
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .modern-stat-icon {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .modern-farm-container {
+    padding: 85px 15px 25px;
+  }
+
+  .modern-welcome-banner {
+    min-height: auto;
+    padding: 26px 21px;
+    border-radius: 16px;
+  }
+
+  .modern-welcome-content {
+    max-width: 100%;
+  }
+
+  .modern-welcome-content h1 {
+    font-size: 27px;
+  }
+
+  .modern-welcome-content > p {
+    font-size: 12px;
+  }
+
+  .modern-welcome-art {
+    display: none;
+  }
+
+  .modern-farm-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+    margin: 26px 0 19px;
+  }
+
+  .modern-farm-page-header h2 {
+    font-size: 23px;
+  }
+
+  .modern-back-button {
+    padding: 10px 13px;
+  }
+
+  .modern-farm-stats {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .modern-farm-stat-card {
+    min-height: 90px;
+    padding: 15px;
+  }
+
+  .modern-farm-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .modern-farm-form-card {
+    padding: 19px 15px;
+    border-radius: 13px;
+  }
+
+  .modern-form-heading h2 {
+    font-size: 20px;
+  }
+
+  .modern-form-heading-icon {
+    width: 43px;
+    height: 43px;
+  }
+
+  .modern-form-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .modern-full-width {
+    grid-column: auto;
+  }
+
+  .modern-section-heading {
+    gap: 10px;
+  }
+
+  .modern-section-heading h3 {
+    font-size: 14px;
+  }
+
+  .modern-section-heading p {
+    font-size: 10px;
+  }
+
+  .modern-progress-container {
+    padding: 13px;
+  }
+
+  .modern-verification-banner {
+    padding: 12px;
+  }
+
+  .modern-image-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .modern-image-item {
+    height: 115px;
+  }
+
+  .modern-form-submit-area {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .modern-submit-button {
+    width: 100%;
+  }
+
+  .modern-farm-sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .modern-farm-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modern-scroll-top {
+    right: 15px;
+    bottom: 15px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .modern-farm-container {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+
+  .modern-farm-form-card {
+    padding: 16px 12px;
+  }
+
+  .modern-welcome-content h1 {
+    font-size: 24px;
+  }
+
+  .modern-form-heading h2 {
+    font-size: 18px;
+  }
+
+  .modern-progress-heading {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   NAVBAR AND PAGE SAFETY
+========================================= */
+
+.modern-farm-page > nav {
+  z-index: 1000;
+}

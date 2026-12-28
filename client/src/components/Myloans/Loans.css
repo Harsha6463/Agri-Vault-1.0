@@ -1,208 +1,1420 @@
-.my-loans-container {
-  margin-top: 70px;
-  padding: 30px;
-  text-align: center;
+
+/* =========================================
+   PREMIUM FINTECH LOAN DASHBOARD
+========================================= */
+
+.my-loans-page {
+  min-height: 100vh;
+  padding: 45px 4%;
+  margin-top: 65px;
+  background:
+    radial-gradient(circle at 10% 5%, rgba(37, 99, 235, 0.09), transparent 28%),
+    radial-gradient(circle at 90% 20%, rgba(99, 102, 241, 0.08), transparent 25%),
+    linear-gradient(135deg, #f4f7ff, #eef3ff 55%, #f8faff);
+  color: #172554;
+  font-family: "Inter", "Segoe UI", sans-serif;
 }
 
-.my-loans-title {
-  font-size: 2.8rem;
-  font-weight: bold;
-  color: #222;
-  margin-bottom: 20px;
+/* =========================================
+   SCROLLBAR / MODAL MOVEMENT FIX
+========================================= */
+
+html {
+  scrollbar-gutter: stable;
 }
 
-.my-loans-loading,
-.my-loans-empty {
-  font-size: 1.4rem;
-  color: #777;
+body {
+  overflow-x: hidden;
 }
 
-.my-loans-table-wrapper {
-  overflow-x: auto;
-  margin: 20px auto;
+/* Prevent Bootstrap body padding from shifting dashboard */
+body.modal-open {
+  padding-right: 0 !important;
 }
 
-.my-loans-table {
-  width: 100%;
-  border-collapse: collapse;
-  background-color: white;
-  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
-  border-radius: 10px;
-}
+/* =========================================
+   DASHBOARD HEADER
+========================================= */
 
-.my-loans-table th,
-.my-loans-table td {
-  padding: 16px;
-  text-align: left;
-  font-size: 20px;
-}
-
-.my-loans-table th {
-  background: linear-gradient(135deg, #1e3c72, #2a5298);
+.loans-dashboard-header {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 42px 45px;
+  border-radius: 24px;
   color: white;
-  font-size: 23px;
+  background: linear-gradient(120deg, #071c49, #1247a5 55%, #2563eb);
+  box-shadow: 0 18px 45px rgba(30, 64, 175, 0.2);
+  margin-bottom: 30px;
 }
 
-.my-loans-row:nth-child(even) {
-  background-color: #f8f8f8;
+.loans-dashboard-header::before {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  right: 12%;
+  top: -180px;
+  pointer-events: none;
 }
 
-.my-loans-status {
-  font-weight: bold;
-  display: inline-block;
-  min-width: 100px;
-  text-transform: capitalize;
-}
-.my-loans-status.overdue {
-  color: red;
-  font-weight: bold;
-}
-
-
-.my-loans-status.pending,
-.my-loans-status.active {
-  color: orange;
-  font-size: 20px;
+.loans-dashboard-header::after {
+  content: "";
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 50%;
+  right: -50px;
+  bottom: -120px;
+  pointer-events: none;
 }
 
-.my-loans-status.completed,
-.my-loans-status.approved {
-  color: green;
+.loans-eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  color: #93c5fd;
 }
 
-.my-loans-status.rejected {
-  color: red;
-}
-
-.my-loans-status.credited {
-  color: rgb(30, 107, 239);
-}
-strong {
- color: #1e7e34;
-}
-#loanModal .modal-body,
-#loanModal .modal-title,
-#loanModal .modal-footer,
-#loanModal li {
-  font-size: 1.15rem; 
-}
-
-#loanModal strong {
-  font-size: 1.25rem;
-  color:#007bff; 
-}
-
-
-.my-loans-status.paid {
-  color: rgb(3, 103, 56);
-}
-
-.my-loans-view-btn {
-  padding: 15px;
-  font-size: 1rem;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  background-color: #007bff;
+.loans-dashboard-header h1 {
+  font-size: 36px;
+  font-weight: 800;
+  margin: 12px 0;
   color: white;
 }
 
-.my-loans-report-btn {
-  padding: 0.5rem 1rem;
-  background-color: red;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  margin-top: 10px;
-  font-size: 1.1rem;
-  font-weight: 500;
-  position: fixed;
-  right: 20px;
-  bottom: 30px;
-  cursor: pointer;
+.loans-dashboard-header p {
+  font-size: 15px;
+  color: #dbeafe;
+  margin: 0;
+  line-height: 1.6;
 }
 
-.my-loans-modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
+.loans-header-icon {
+  width: 90px;
+  height: 90px;
+  min-width: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  color: white;
+  z-index: 1;
+}
+
+.loans-header-icon svg {
+  width: 38px;
+  height: 38px;
+  stroke-width: 1.8;
+}
+
+/* =========================================
+   SUMMARY CARDS
+========================================= */
+
+.loans-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 32px;
+}
+
+.loans-summary-card {
+  position: relative;
+  padding: 25px;
+  min-height: 170px;
+  border-radius: 18px;
+  border: 1px solid transparent;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+  transition: all 0.3s ease;
+}
+
+.loans-summary-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgba(15, 23, 42, 0.08);
+}
+
+.loans-card-blue {
+  background: #eff6ff;
+  color: #2563eb;
+  border-color: #dbeafe;
+}
+
+.loans-card-purple {
+  background: #f5f3ff;
+  color: #7c3aed;
+  border-color: #ede9fe;
+}
+
+.loans-card-green {
+  background: #ecfdf5;
+  color: #059669;
+  border-color: #d1fae5;
+}
+
+.loans-card-orange {
+  background: #fff7ed;
+  color: #ea580c;
+  border-color: #ffedd5;
+}
+
+.loans-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.loans-card-top > span {
+  font-size: 14px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.loans-icon-box {
+  width: 45px;
+  height: 45px;
+  min-width: 45px;
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000;
+  border-radius: 13px;
+  font-size: 21px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.9);
 }
 
-.my-loans-modal-content {
-  background-color: black;
-
-  padding: 20px;
-  border-radius: 10px;
-  width: 550px;
-  max-height: 70vh;
-  overflow-y: auto;
-  position: relative;
-  text-align: left;
-
-
-  scrollbar-width: none; 
-  -ms-overflow-style: none; 
+.loans-icon-box svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 2;
 }
 
-.my-loans-modal-content::-webkit-scrollbar {
-  display: none; 
+.loans-summary-card h2 {
+  margin: 20px 0 7px;
+  font-size: 29px;
+  font-weight: 700;
+  color: #142b59;
+  overflow-wrap: anywhere;
 }
 
-.my-loans-modal-close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  background: #ff4d4d;
-  color: white;
-  border: none;
+.loans-summary-card p {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: #64748b;
+  opacity: 0.8;
+}
+
+/* =========================================
+   MAIN TABLE CARD
+========================================= */
+
+.loans-main-card {
+  padding: 30px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 40px rgba(30, 64, 175, 0.08);
+}
+
+.loans-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.loans-section-heading h3 {
+  font-size: 23px;
+  font-weight: 800;
+  color: #142b59;
+  margin: 0 0 6px;
+}
+
+.loans-section-heading p {
+  color: #94a3b8;
   font-size: 14px;
-  padding: 5px 8px;
-  cursor: pointer;
+  margin: 0;
+}
+
+.loans-live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  border-radius: 30px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.loans-live-indicator span {
+  width: 8px;
+  height: 8px;
+  background: #22c55e;
   border-radius: 50%;
+  box-shadow: 0 0 0 4px #dcfce7;
 }
 
-.my-loans-repayment-list {
-  padding-left: 20px;
+/* =========================================
+   LOANS TABLE
+========================================= */
+
+.loans-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 18px;
+  background: #ffffff;
+  scrollbar-width: thin;
+  scrollbar-color: #bfdbfe transparent;
 }
 
-.my-loans-repayment-item {
-  padding: 10px;
-  border-bottom: 1px solid #ccc;
-  color: white;
-}
-
-.my-loans-repayment-item .my-loans-status {
+.loans-modern-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 16px;
+}
+
+.loans-modern-table thead th {
+  padding: 20px 22px;
+  text-align: left;
+  background: #f0f5ff;
+  color: #344563;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.loans-modern-table tbody td {
+  padding: 22px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #26364d;
+  border-bottom: 1px solid #e8edf5;
+  vertical-align: middle;
+}
+
+.loans-modern-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.loans-modern-table tbody tr:hover {
+  background: #f7faff;
+}
+
+.loans-modern-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================================
+   FARM DETAILS AND USER PROFILE
+========================================= */
+
+.loans-farm-info {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 190px;
+}
+
+.loans-user-avatar {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 50%;
+  padding: 2px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1687ff, #39d5ff, #00e6a0);
+  box-shadow: 0 3px 12px rgba(22, 135, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loans-user-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ffffff;
+  display: block;
+}
+
+.loans-farm-info strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 800;
+  color: #142b4a;
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+.loans-farm-info small {
+  display: block;
+  font-size: 14px;
+  color: #718096;
   font-weight: 600;
-  display: inline-block;
+}
+
+/* =========================================
+   LOAN AMOUNT AND DATE
+========================================= */
+
+.loans-amount {
+  color: #1261d8;
+  font-size: 19px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.loans-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 650;
+  color: #52647b;
+  white-space: nowrap;
+}
+
+.loans-date svg {
+  width: 17px;
+  height: 17px;
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   STATUS BADGES
+========================================= */
+
+.loans-status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 800;
   text-transform: capitalize;
+  white-space: nowrap;
+  background: #f1f5f9;
+  color: #64748b;
 }
 
-.my-loans-repay-btn {
-  padding: 10px 16px;
-  font-size: 1rem;
+.loans-status-badge .status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.loans-status-badge.pending {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.loans-status-badge.active {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.loans-status-badge.approved,
+.loans-status-badge.disbursed {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.loans-status-badge.completed {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.loans-status-badge.credited,
+.loans-status-badge.paid {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.loans-status-badge.rejected,
+.loans-status-badge.overdue {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* =========================================
+   DETAILS BUTTON
+========================================= */
+
+.loans-details-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 18px;
   border: none;
-  border-radius: 5px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 750;
   cursor: pointer;
-  background-color: #28a745;
-  color: white;
-  margin-top: 10px;
-}
-.modal-body {
-  max-height: 600px;
-  overflow-y: auto;
-  scrollbar-width: none;          /* Firefox */
-  -ms-overflow-style: none;       /* Internet Explorer 10+ */
+  transition: all 0.25s ease;
+  white-space: nowrap;
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
 }
 
-.modal-body::-webkit-scrollbar {
-  width: 0px;
-  background: transparent;        /* Chrome/Safari/Webkit */
+.loans-details-btn:hover {
+  transform: translateY(-2px);
+  background: #1e40af;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+}
+
+.loans-details-btn svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   LOADING
+========================================= */
+
+.loans-loading {
+  padding: 70px 20px;
+  text-align: center;
+}
+
+.loans-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #dbeafe;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: loans-spin 0.8s linear infinite;
+  margin: auto;
+}
+
+@keyframes loans-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loans-loading p {
+  margin-top: 15px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.loans-empty-state {
+  padding: 70px 20px;
+  text-align: center;
+}
+
+.loans-empty-state > div {
+  width: 75px;
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  background: #eff6ff;
+  border-radius: 22px;
+  color: #2563eb;
+}
+
+.loans-empty-state > div svg {
+  width: 32px;
+  height: 32px;
+}
+
+.loans-empty-state h3 {
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.loans-empty-state p {
+  color: #94a3b8;
+}
+
+/* =========================================
+   REPORT ISSUE BUTTON
+========================================= */
+
+.loans-report-link {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 22px;
+  background: linear-gradient(135deg, #0f2e67, #2563eb);
+  color: white;
+  text-decoration: none;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+  transition: 0.3s;
+}
+
+.loans-report-link svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.loans-report-link:hover {
+  color: white;
+  transform: translateY(-4px);
+  box-shadow: 0 14px 35px rgba(37, 99, 235, 0.4);
+}
+
+/* =========================================
+   PREMIUM BANKING REPAYMENT MODAL
+========================================= */
+
+.loans-bootstrap-modal {
+  overflow-y: auto;
+}
+
+.loans-modal-dialog {
+  max-width: 780px !important;
+}
+
+.loans-modal-content {
+  border: none !important;
+  border-radius: 25px !important;
+  overflow: hidden;
+  background: #f4f7ff;
+  box-shadow: 0 30px 100px rgba(8, 29, 75, 0.25);
+}
+
+/* MODAL HEADER */
+
+.loans-modal-header {
+  padding: 30px 35px !important;
+  background: linear-gradient(120deg, #071a43, #123b88, #2563eb);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  color: white;
+}
+
+.loans-modal-header-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.loans-modal-profile {
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+  padding: 3px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fff, #55c8ff, #0875e5);
+  box-shadow: 0 5px 18px rgba(0, 30, 100, 0.2);
+}
+
+.loans-modal-profile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  display: block;
+}
+
+.loans-modal-eyebrow {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  color: #93c5fd;
+  margin-bottom: 8px;
+}
+
+.loans-modal-header h4 {
+  font-size: 26px;
+  font-weight: 850;
+  margin: 7px 0;
+  color: white;
+  overflow-wrap: anywhere;
+}
+
+.loans-modal-header p {
+  color: #dbeafe;
+  font-size: 15px;
+  margin: 0;
+}
+
+.loans-modal-close {
+  width: 45px;
+  height: 45px;
+  min-width: 45px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.loans-modal-close svg {
+  width: 22px;
+  height: 22px;
+}
+
+.loans-modal-close:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* MODAL BODY */
+
+.loans-modal-body {
+  padding: 30px 35px !important;
+  background: #f4f7ff;
+  max-height: 620px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #bfdbfe transparent;
+}
+
+/* LOAN OVERVIEW */
+
+.loans-modal-overview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 35px;
+}
+
+.loans-overview-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 21px;
+  border-radius: 17px;
+  background: white;
+  border: 1px solid #e4ebf7;
+  box-shadow: 0 5px 20px rgba(30, 64, 175, 0.04);
+}
+
+.loans-overview-icon {
+  width: 53px;
+  height: 53px;
+  min-width: 53px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.loans-overview-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2;
+}
+
+.loans-overview-icon.purple {
+  background: #ede9fe;
+  color: #7c3aed;
+}
+
+.loans-overview-item span {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #8290a9;
+  margin-bottom: 7px;
+}
+
+.loans-overview-item strong {
+  display: block;
+  color: #142b59;
+  font-size: 19px;
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
+
+/* REPAYMENT SECTION HEADING */
+
+.loans-repayment-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.loans-section-label {
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 2px;
+}
+
+.loans-repayment-heading h5 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #142b59;
+  font-size: 24px;
+  font-weight: 850;
+  margin: 7px 0 0;
+}
+
+.loans-repayment-heading h5 svg {
+  width: 21px;
+  height: 21px;
+  color: #0875e5;
+}
+
+.loans-installment-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 17px;
+  background: #e0ecff;
+  color: #1d4ed8;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.loans-installment-count svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* INSTALLMENT CARD */
+
+.loans-premium-installment {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 21px;
+  padding: 25px;
+  margin-bottom: 22px;
+  box-shadow: 0 8px 25px rgba(30, 64, 175, 0.045);
+  transition: 0.3s;
+}
+
+.loans-premium-installment:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(30, 64, 175, 0.09);
+  border-color: #bfdbfe;
+}
+
+.loans-premium-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.loans-premium-number {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.loans-premium-receipt {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf1ff;
+  color: #2563eb;
+  border-radius: 15px;
+}
+
+.loans-premium-receipt svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2;
+}
+
+.loans-premium-number h6 {
+  color: #172b50;
+  font-size: 18px;
+  font-weight: 850;
+  margin: 0 0 6px;
+}
+
+.loans-premium-number span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #8290a9;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.loans-premium-number span svg {
+  width: 15px;
+  height: 15px;
+  color: #1685ed;
+}
+
+/* INSTALLMENT STATUS */
+
+.loans-premium-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+.loans-premium-status svg {
+  width: 15px;
+  height: 15px;
+}
+
+.loans-premium-status.paid {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.loans-premium-status.pending {
+  background: #fff7ed;
+  color: #ea580c;
+}
+
+.loans-premium-status.overdue {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* INSTALLMENT AMOUNT */
+
+.loans-premium-amount-section {
+  margin: 25px 0;
+  padding: 21px 23px;
+  border-radius: 17px;
+  background: linear-gradient(120deg, #f0f5ff, #e9f0ff);
+  border: 1px solid #dce8ff;
+}
+
+.loans-amount-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.loans-amount-label svg {
+  width: 16px;
+  height: 16px;
+  color: #0875e5;
+  flex-shrink: 0;
+}
+
+.loans-premium-amount-section h3 {
+  color: #1545a1;
+  font-size: 34px;
+  font-weight: 900;
+  margin: 0;
+}
+
+/* PAYMENT BREAKDOWN */
+
+.loans-premium-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 5px 5px 20px;
+}
+
+.loans-premium-breakdown > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.loans-premium-breakdown span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #77859d;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.loans-premium-breakdown span svg {
+  width: 16px;
+  height: 16px;
+  color: #1685ed;
+  flex-shrink: 0;
+}
+
+.loans-premium-breakdown strong {
+  color: #172b50;
+  font-size: 15px;
+  font-weight: 850;
+}
+
+.loans-premium-breakdown .loans-danger-text {
+  color: #dc2626;
+}
+
+/* PAYMENT ACTION */
+
+.loans-premium-payment {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  border-top: 1px dashed #d5deed;
+  padding-top: 22px;
+}
+
+.loans-total-payable span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #8290a9;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.loans-total-payable span svg {
+  width: 17px;
+  height: 17px;
+  color: #0875e5;
+}
+
+.loans-total-payable strong {
+  display: block;
+  color: #142b59;
+  font-size: 27px;
+  font-weight: 900;
+}
+
+.loans-premium-repay-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 53px;
+  padding: 13px 22px;
+  background: linear-gradient(120deg, #059669, #047857);
+  border: none;
+  border-radius: 13px;
+  color: white;
+  font-size: 15px;
+  font-weight: 850;
+  box-shadow: 0 8px 20px rgba(5, 150, 105, 0.2);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.loans-premium-repay-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.loans-premium-repay-btn:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(120deg, #047857, #065f46);
+  box-shadow: 0 12px 25px rgba(5, 150, 105, 0.3);
+}
+
+/* PAID MESSAGE */
+
+.loans-premium-paid {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 13px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.loans-premium-paid svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   MODAL FOOTER
+========================================= */
+
+.loans-premium-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 35px;
+  background: white;
+  border-top: 1px solid #e5eaf2;
+}
+
+.loans-footer-security {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.loans-footer-security svg {
+  width: 20px;
+  height: 20px;
+  color: #10a879;
+  flex-shrink: 0;
+}
+
+.loans-premium-close-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 11px;
+  background: #142b59;
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.loans-premium-close-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.loans-premium-close-btn:hover {
+  background: #2563eb;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+  .loans-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .my-loans-page {
+    padding: 25px 15px;
+    margin-top: 65px;
+  }
+
+  .loans-dashboard-header {
+    padding: 28px 22px;
+    border-radius: 18px;
+  }
+
+  .loans-dashboard-header h1 {
+    font-size: 27px;
+  }
+
+  .loans-dashboard-header p {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .loans-header-icon {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    border-radius: 17px;
+  }
+
+  .loans-header-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .loans-summary-grid {
+    gap: 12px;
+  }
+
+  .loans-summary-card {
+    padding: 17px;
+  }
+
+  .loans-summary-card h2 {
+    font-size: 23px;
+  }
+
+  .loans-card-top > span {
+    font-size: 12px;
+  }
+
+  .loans-icon-box {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+  }
+
+  .loans-icon-box svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .loans-main-card {
+    padding: 19px 13px;
+  }
+
+  .loans-section-heading {
+    align-items: flex-start;
+    gap: 10px;
+    flex-direction: column;
+  }
+
+  .loans-modern-table {
+    min-width: 850px;
+  }
+
+  .loans-modern-table tbody td {
+    padding: 17px;
+    font-size: 16px;
+  }
+
+  .loans-farm-info strong {
+    font-size: 17px;
+  }
+
+  .loans-amount {
+    font-size: 17px;
+  }
+
+  .loans-report-link {
+    right: 12px;
+    bottom: 15px;
+    padding: 12px 16px;
+  }
+
+  .loans-modal-dialog {
+    margin: 10px;
+  }
+
+  .loans-modal-header {
+    padding: 22px 18px !important;
+  }
+
+  .loans-modal-header-content {
+    gap: 12px;
+  }
+
+  .loans-modal-header h4 {
+    font-size: 20px;
+  }
+
+  .loans-modal-header p {
+    font-size: 12px;
+  }
+
+  .loans-modal-eyebrow {
+    font-size: 10px;
+  }
+
+  .loans-modal-body {
+    padding: 20px 15px !important;
+  }
+
+  .loans-modal-overview {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .loans-overview-item {
+    padding: 15px;
+  }
+
+  .loans-repayment-heading h5 {
+    font-size: 20px;
+  }
+
+  .loans-premium-installment {
+    padding: 17px;
+  }
+
+  .loans-premium-number h6 {
+    font-size: 15px;
+  }
+
+  .loans-premium-number span {
+    font-size: 11px;
+  }
+
+  .loans-premium-status {
+    font-size: 11px;
+    padding: 8px 10px;
+  }
+
+  .loans-premium-amount-section h3 {
+    font-size: 29px;
+  }
+
+  .loans-premium-breakdown span {
+    font-size: 13px;
+  }
+
+  .loans-premium-breakdown strong {
+    font-size: 14px;
+  }
+
+  .loans-premium-payment {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .loans-total-payable strong {
+    font-size: 25px;
+  }
+
+  .loans-premium-repay-btn {
+    width: 100%;
+  }
+
+  .loans-premium-footer {
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .loans-footer-security {
+    font-size: 11px;
+  }
+
+  .loans-installment-count {
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 420px) {
+  .loans-dashboard-header {
+    padding: 23px 17px;
+  }
+
+  .loans-dashboard-header h1 {
+    font-size: 23px;
+  }
+
+  .loans-header-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+  }
+
+  .loans-header-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .loans-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .loans-summary-card h2 {
+    font-size: 20px;
+  }
+
+  .loans-premium-amount-section h3 {
+    font-size: 23px;
+  }
+
+  .loans-premium-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .loans-premium-payment {
+    gap: 14px;
+  }
+
+  .loans-repayment-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .loans-premium-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .loans-premium-close-btn {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   VERY SMALL MOBILE
+========================================= */
+
+@media (max-width: 576px) {
+  .loans-summary-grid {
+    grid-template-columns: 1fr;
+  }
 }

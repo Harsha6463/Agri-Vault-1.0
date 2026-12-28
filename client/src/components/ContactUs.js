@@ -1,8 +1,18 @@
+
 import React, { useState } from 'react';
 import './Contact.css';
-
 import { toast } from 'react-toastify';
 import API from '../API';
+
+import {
+  FaMapMarkerAlt,
+  FaPhoneAlt,
+  FaEnvelope,
+  FaArrowRight,
+  FaHeadset,
+  FaShieldAlt,
+  FaClock
+} from 'react-icons/fa';
 
 const ContactUs = () => {
   const [subject, setSubject] = useState('');
@@ -14,13 +24,12 @@ const ContactUs = () => {
     e.preventDefault();
 
     if (!name || !email || !subject || !message) {
-  
       toast.error("Please fill in all fields.");
       return;
     }
 
     try {
-      const response = await API.post(`/contactus/contact`, {
+      const response = await API.post('/contactus/contact', {
         name,
         email,
         subject,
@@ -28,7 +37,10 @@ const ContactUs = () => {
       });
 
       if (response.status === 201) {
-        toast.success("Message sent successfully! Please check your email for confirmation.");
+        toast.success(
+          "Message sent successfully! Please check your email for confirmation."
+        );
+
         setName('');
         setEmail('');
         setSubject('');
@@ -43,146 +55,216 @@ const ContactUs = () => {
   };
 
   return (
-    <div style={{ marginBottom: "0px" }}>
-      <section className="py-3 py-md-5 py-xl-8" style={{ backgroundColor: 'white', paddingLeft: '30px', paddingRight: '30px' }}>
-        <div>
-          <div className="row justify-content-md-center">
-            <div className="col-12 col-md-10 col-lg-8 col-xl-7 col-xxl-6">
-              <h2 className="mb-4 display-5 text-center" style={{ color: 'black' }}>Need Help</h2>
-              <p className="mb-5 text-center lead fs-4" style={{ color: "black" }}>
-                Our team is available to provide prompt and helpful responses to all inquiries. You can reach us via phone, email, or by filling out the contact form below.
-              </p>
-              <hr className="w-50 mx-auto mb-5 mb-xl-9 border-dark-subtle" />
-            </div>
+    <div className="fc-contact-page">
+
+      {/* Navbar */}
+      <nav className="fc-contact-navbar">
+        <div className="fc-brand">
+          <div className="fc-brand-icon">F</div>
+          <span>Farm<span>Connect</span></span>
+        </div>
+
+        <div className="fc-nav-links">
+          <a href="/">Home</a>
+          <a href="/about">About</a>
+          <a href="/contact" className="active">Contact</a>
+        </div>
+
+        <a href="/login" className="fc-nav-button">
+          Get Started <FaArrowRight />
+        </a>
+      </nav>
+
+      {/* Hero */}
+      <section className="fc-contact-hero">
+
+        <div className="fc-hero-glow"></div>
+
+        <div className="fc-hero-content">
+          <span className="fc-eyebrow">
+            <FaHeadset /> CUSTOMER SUPPORT
+          </span>
+
+          <h1>
+            Let's start a
+            <span> conversation.</span>
+          </h1>
+
+          <p>
+            Have questions about FarmConnect? Our dedicated team is
+            here to help you with every step of your journey.
+          </p>
+
+          <div className="fc-trust-line">
+            <span><FaShieldAlt /> Secure communication</span>
+            <span><FaClock /> Quick assistance</span>
           </div>
         </div>
 
-        <div>
-          <div className="row">
-            <div className="col-12">
-              <div className="card border border-dark rounded shadow-sm overflow-hidden">
-                <div className="card-body p-0">
-                  <div className="row gy-3 gy-md-4 gy-lg-0">
-                
-                    <div
-                      className="col-12 col-lg-6 bsb-overlay background-position-center background-size-cover text-white"
-                      style={{
-                        '--bsb-overlay-opacity': 0.5,
-                        '--bsb-overlay-bg-color': 'rgba(0, 0, 0, 1)',
-                        backgroundColor: 'black',
-                        backgroundImage: "url('./assets/contact2.jpg')",
-                        animation: 'fadeInBackground 3s ease-in-out',
-                        position: 'relative'
-                      }}
-                    >
-                      <div className="row align-items-lg-center justify-content-center h-100">
-                        <h2 className="h1 mb-3 text-light">Get in touch</h2>
-                        <p className="lead fs-4 text-light opacity-75 mb-4 mb-xxl-5">We're always on the lookout to work with new clients. If you're interested in working with us, please get in touch in one of the following ways.</p>
-                     
-                        <div className="d-flex mb-4 mb-xxl-5">
-                          <div style={{ marginLeft: "10px" }} className="me-4 text-primary">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" className="bi bi-geo" viewBox="0 0 16 16">
-                              <path fillRule="evenodd" d="M8 1a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM4 4a4 4 0 1 1 4.5 3.969V13.5a.5.5 0 0 1-1 0V7.97A4 4 0 0 1 4 3.999zm2.493 8.574a.5.5 0 0 1-.411.575c-.712.118-1.28.295-1.655.493a1.319 1.319 0 0 0-.37.265.301.301 0 0 0-.057.09V14l.002.008a.147.147 0 0 0 .016.033.617.617 0 0 0 .145.15c.165.13.435.27.813.395.751.25 1.82.414 3.024.414s2.273-.163 3.024-.414c.378-.126.648-.265.813-.395a.619.619 0 0 0 .146-.15.148.148 0 0 0 .015-.033L12 14v-.004a.301.301 0 0 0-.057-.09 1.318 1.318 0 0 0-.37-.264c-.376-.198-.943-.375-1.655-.493a.5.5 0 1 1 .164-.986c.77.127 1.452.328 1.957.594C12.5 13 13 13.4 13 14c0 .426-.26.752-.544.977-.29.228-.68.413-1.116.558-.878.293-2.059.465-3.34.465-1.281 0-2.462-.172-3.34-.465-.436-.145-.826-.33-1.116-.558C3.26 14.752 3 14.426 3 14c0-.599.5-1 .961-1.243.505-.266 1.187-.467 1.957-.594a.5.5 0 0 1 .575.411z" />
-                            </svg>
-                          </div>
-                          <div>
-                            <h3 className="me-4 text-white">Address</h3>
-                            <address className="text-white">Plat-No:123-23, Cyber-Towers, Hi-Tech City, HYD</address>
-                          </div>
-                        </div>
-                        
-                        <div className="d-flex mb-4">
-                          <div style={{ marginLeft: "10px" }} className="me-4 text-primary">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" className="bi bi-telephone-outbound" viewBox="0 0 16 16">
-                              <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328z" />
-                            </svg>
-                          </div>
-                          <div>
-                            <h3 className="mb-3 text-white">Phone</h3>
-                            <p className="text-white">+91 9390034150</p>
-                          </div>
-                        </div>
+        {/* Contact Layout */}
+        <div className="fc-contact-layout">
 
-                        <div className="d-flex">
-                          <div className="me-4 text-primary">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" className="bi bi-envelope" viewBox="0 0 16 16">
-                              <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zM1 4v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1z"/>
-                            </svg>
-                          </div>
-                          <div>
-                            <h3 className="me-4 text-white">Email</h3>
-                            <p className="text-white">farmit@farmconnect.com</p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+          {/* Left Information */}
+          <div className="fc-info-panel">
 
-                    <div className="col-12 col-lg-6">
-                      <div className="card border-0 shadow-sm h-100">
-                        <div className="card-body">
-                          <h2 className="h1 mb-3 display-4">Contact Form</h2>
-                          <form onSubmit={handleSubmit}>
-                            <div className="mb-3">
-                              <label style={{position:"relative",right:"370px",top:"15px"}} htmlFor="name" className="form-label fw-bold">Name<span className="text-danger">*</span></label>
-                              <input
-                                type="text"
-                                className="form-control"
-                                id="name"
-                                value={name}
-                                onChange={(e) => setName(e.target.value)}
-                                placeholder="Enter your name..."
-                                required
-                              />
-                            </div>
-                            <div className="mb-3">
-                              <label style={{position:"relative",right:"370px",top:"15px"}} htmlFor="email" className="form-label fw-bold">Email<span className="text-danger">*</span></label>
-                              <input
-                                type="email"
-                                className="form-control"
-                                id="email"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                placeholder="Enter your email..."
-                                required
-                              />
-                            </div>
-                            <div className="mb-3">
-                              <label style={{position:"relative",right:"370px",top:"15px"}} htmlFor="subject" className="form-label fw-bold">Subject<span className="text-danger">*</span></label>
-                              <input
-                                type="text"
-                                className="form-control"
-                                id="subject"
-                                value={subject}
-                                onChange={(e) => setSubject(e.target.value)}
-                                placeholder="👤 Subject"
-                                required
-                              />
-                            </div>
-                            <div className="mb-3">
-                              <label style={{position:"relative",right:"370px",top:"15px"}} htmlFor="message" className="form-label fw-bold">Message<span className="text-danger">*</span></label>
-                              <textarea
-                                className="form-control"
-                                id="message"
-                                rows="4"
-                                value={message}
-                                onChange={(e) => setMessage(e.target.value)}
-                                placeholder="Your message..."
-                                required
-                              />
-                            </div>
-                            <button type="submit" className="btn btn-primary btn-lg w-100">Send Message</button>
-                          </form>
-                        </div>
-                      </div>
-                    </div>
+            <div className="fc-info-heading">
+              <span className="fc-info-tag">GET IN TOUCH</span>
+              <h2>We're always happy to help.</h2>
+              <p>
+                Reach out to our team through any of the following
+                channels. We look forward to hearing from you.
+              </p>
+            </div>
 
-                  </div> 
+            <div className="fc-contact-details">
+
+              <div className="fc-detail-item">
+                <div className="fc-detail-icon">
+                  <FaMapMarkerAlt />
+                </div>
+                <div>
+                  <small>OUR LOCATION</small>
+                  <h4>Visit Our Office</h4>
+                  <p>Plot-No:123-23, Cyber Towers,
+                    Hi-Tech City, Hyderabad</p>
                 </div>
               </div>
+
+              <div className="fc-detail-item">
+                <div className="fc-detail-icon">
+                  <FaPhoneAlt />
+                </div>
+                <div>
+                  <small>PHONE SUPPORT</small>
+                  <h4>Call Our Team</h4>
+                  <a href="tel:+919390034150">
+                    +91 9390034150
+                  </a>
+                </div>
+              </div>
+
+              <div className="fc-detail-item">
+                <div className="fc-detail-icon">
+                  <FaEnvelope />
+                </div>
+                <div>
+                  <small>EMAIL SUPPORT</small>
+                  <h4>Send an Email</h4>
+                  <a href="mailto:farmit@farmconnect.com">
+                    farmit@farmconnect.com
+                  </a>
+                </div>
+              </div>
+
             </div>
+
+            <div className="fc-info-footer">
+              <div className="fc-footer-icon">
+                <FaShieldAlt />
+              </div>
+              <div>
+                <strong>Your trust matters to us.</strong>
+                <p>Your information is handled securely.</p>
+              </div>
+            </div>
+
+            <div className="fc-decoration-circle"></div>
+
           </div>
+
+          {/* Right Form */}
+          <div className="fc-form-panel">
+
+            <div className="fc-form-heading">
+              <span className="fc-form-tag">CONTACT FORM</span>
+              <h2>Send us a message</h2>
+              <p>Fill in the details below and we'll get back to you.</p>
+            </div>
+
+            <form onSubmit={handleSubmit}>
+
+              <div className="fc-input-row">
+
+                <div className="fc-form-group">
+                  <label htmlFor="name">
+                    Full Name <span>*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Enter your full name"
+                    required
+                  />
+                </div>
+
+                <div className="fc-form-group">
+                  <label htmlFor="email">
+                    Email Address <span>*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Enter your email"
+                    required
+                  />
+                </div>
+
+              </div>
+
+              <div className="fc-form-group">
+                <label htmlFor="subject">
+                  Subject <span>*</span>
+                </label>
+                <input
+                  type="text"
+                  id="subject"
+                  value={subject}
+                  onChange={(e) => setSubject(e.target.value)}
+                  placeholder="What is this regarding?"
+                  required
+                />
+              </div>
+
+              <div className="fc-form-group">
+                <label htmlFor="message">
+                  Your Message <span>*</span>
+                </label>
+                <textarea
+                  id="message"
+                  rows="5"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Write your message here..."
+                  required
+                />
+              </div>
+
+              <button type="submit" className="fc-submit-button">
+                <span>Send Message</span>
+                <FaArrowRight />
+              </button>
+
+              <div className="fc-form-security">
+                <FaShieldAlt />
+                Your information is safe and secure with us.
+              </div>
+
+            </form>
+
+          </div>
+
         </div>
+
+        <div className="fc-bottom-text">
+          © {new Date().getFullYear()} FarmConnect. All rights reserved.
+        </div>
+
       </section>
+
     </div>
   );
 };

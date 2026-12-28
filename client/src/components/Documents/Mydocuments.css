@@ -1,0 +1,1081 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;600;700;800;900&display=swap');
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+.mydocs-dashboard {
+  min-height: 100vh;
+  background: #f4f7fc;
+  font-family: 'DM Sans', sans-serif;
+  color: #253858;
+  padding-top: 80px;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.mydocs-dashboard *,
+.mydocs-dashboard *::before,
+.mydocs-dashboard *::after {
+  box-sizing: border-box;
+}
+
+.mydocs-layout {
+  display: flex;
+  min-height: calc(100vh - 80px);
+  align-items: stretch;
+}
+
+/* =========================================
+   SIDEBAR - FIXED
+========================================= */
+
+.mydocs-sidebar {
+  position: fixed;
+  top: 80px;
+  left: 0;
+  bottom: 0;
+  width: 255px;
+  flex-shrink: 0;
+  background: #0b1f40;
+  color: white;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 100;
+  margin: 0;
+}
+
+.mydocs-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 5px 35px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.mydocs-brand-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 13px;
+  background: linear-gradient(135deg,#3985ff,#155eef);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+}
+
+.mydocs-brand h4 {
+  font-size: 21px;
+  font-weight: 800;
+  margin: 0;
+  color: white;
+}
+
+.mydocs-brand h4 span {
+  color: #56a0ff;
+}
+
+.mydocs-brand small {
+  font-size: 11px;
+  color: #9eacc2;
+}
+
+.mydocs-menu {
+  padding-top: 35px;
+}
+
+.mydocs-menu-title {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #8497b4;
+  margin-bottom: 17px;
+}
+
+.mydocs-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px;
+  color: #b6c3d8;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  transition: 0.3s;
+}
+
+.mydocs-nav-link svg {
+  font-size: 19px;
+}
+
+.mydocs-nav-link:hover,
+.mydocs-nav-link.active {
+  background: rgba(48,119,255,0.2);
+  color: white;
+}
+
+.mydocs-nav-link.active {
+  border-left: 3px solid #4b91ff;
+}
+
+.mydocs-security {
+  margin-top: auto;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.mydocs-security svg {
+  color: #66a5ff;
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.mydocs-security h6 {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mydocs-security p {
+  font-size: 11px;
+  color: #a8b7ce;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.mydocs-main {
+  flex: 1;
+  min-width: 0;
+  margin-left: 255px;
+  padding: 35px 40px 20px;
+}
+
+.mydocs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.mydocs-breadcrumb {
+  color: #8795a9;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mydocs-header h2 {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 27px;
+  font-weight: 900;
+  color: #102a56;
+  margin: 8px 0 4px;
+}
+
+.mydocs-header p {
+  color: #8492a6;
+  font-size: 13px;
+  margin: 0;
+}
+
+.mydocs-add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 19px;
+  border-radius: 9px;
+  background: linear-gradient(100deg,#155eef,#3984ff);
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 5px 15px rgba(21,94,239,0.15);
+  transition: 0.3s;
+}
+
+.mydocs-add-btn:hover {
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   BANNER
+========================================= */
+
+.mydocs-banner {
+  background: linear-gradient(110deg,#103c83,#155eef 75%,#448cff);
+  border-radius: 17px;
+  padding: 30px 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  margin-bottom: 27px;
+  overflow: hidden;
+}
+
+.mydocs-banner span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #c4dcff;
+  font-weight: 800;
+}
+
+.mydocs-banner h2 {
+  font-size: 23px;
+  font-weight: 800;
+  margin: 12px 0 8px;
+  color: white;
+}
+
+.mydocs-banner p {
+  font-size: 13px;
+  color: #d5e4ff;
+  margin: 0;
+  max-width: 500px;
+  line-height: 1.7;
+}
+
+.mydocs-banner-icon {
+  font-size: 95px;
+  color: rgba(255,255,255,0.2);
+  padding-right: 35px;
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.mydocs-stats {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 18px;
+  margin-bottom: 27px;
+}
+
+.mydocs-stat-card {
+  background: white;
+  border: 1px solid #e5ebf3;
+  border-radius: 13px;
+  padding: 21px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 4px 15px rgba(24,55,100,0.025);
+  transition: 0.3s;
+}
+
+.mydocs-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(24,55,100,0.07);
+}
+
+.mydocs-stat-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  border-radius: 12px;
+}
+
+.mydocs-stat-icon.total {
+  background: #eaf2ff;
+  color: #155eef;
+}
+
+.mydocs-stat-icon.verified {
+  background: #e6f8f0;
+  color: #0b9b67;
+}
+
+.mydocs-stat-icon.pending {
+  background: #fff4e5;
+  color: #e89a27;
+}
+
+.mydocs-stat-card p {
+  font-size: 15px;
+  color: #8190a5;
+  margin: 0 0 7px;
+  font-weight: 700;
+}
+
+.mydocs-stat-card h3 {
+  font-size: 30px;
+  color: #102a56;
+  font-weight: 900;
+  margin: 0 0 4px;
+}
+
+.mydocs-stat-card small {
+  color: #a0aaba;
+  font-size: 12px;
+}
+
+/* =========================================
+   TABLE CARD
+========================================= */
+
+.mydocs-table-card {
+  background: white;
+  border: 1px solid #e5ebf3;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 5px 25px rgba(24,55,100,0.035);
+  min-width: 0;
+}
+
+.mydocs-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.mydocs-table-header h4 {
+  font-size: 17px;
+  font-weight: 800;
+  color: #102a56;
+  margin-bottom: 6px;
+}
+
+.mydocs-table-header p {
+  font-size: 11px;
+  color: #8492a6;
+  margin: 0;
+}
+
+.mydocs-refresh-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid #e5ebf3;
+  background: white;
+  color: #52647d;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mydocs-refresh-btn:hover {
+  background: #f2f6ff;
+  color: #155eef;
+}
+
+.mydocs-refresh-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.mydocs-search-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.mydocs-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 43px;
+  padding: 0 13px;
+  background: #f8faff;
+  border: 1px solid #e5ebf3;
+  border-radius: 8px;
+  width: 350px;
+  max-width: 100%;
+}
+
+.mydocs-search svg {
+  color: #8b9bb3;
+  font-size: 17px;
+}
+
+.mydocs-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #344563;
+  font-size: 11px;
+}
+
+.mydocs-search input::placeholder {
+  color: #a6b1c2;
+}
+
+.mydocs-search-row > span {
+  color: #8492a6;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.mydocs-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 750px;
+}
+
+.mydocs-table thead {
+  background: #f6f8fc;
+}
+
+.mydocs-table th {
+  padding: 16px 13px;
+  text-align: left;
+  color: #8492a6;
+  font-size: 10px;
+  letter-spacing: 0.7px;
+  font-weight: 800;
+  border-bottom: 1px solid #e9eef5;
+}
+
+.mydocs-table td {
+  padding: 17px 13px;
+  border-bottom: 1px solid #eff2f7;
+  vertical-align: middle;
+}
+
+.mydocs-table tbody tr {
+  transition: 0.2s;
+}
+
+.mydocs-table tbody tr:hover {
+  background: #f8faff;
+}
+
+.mydocs-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================================
+   FILE INFO
+========================================= */
+
+.mydocs-file-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mydocs-file-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  background: #edf3ff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.mydocs-file-info strong {
+  display: block;
+  color: #344563;
+  font-size: 12px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.mydocs-file-info small {
+  display: block;
+  font-size: 10px;
+  color: #9ba8b9;
+  margin-top: 5px;
+}
+
+.mydocs-category {
+  background: #f0f5ff;
+  color: #3d6ec5;
+  border-radius: 5px;
+  padding: 7px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mydocs-date {
+  color: #75849a;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* =========================================
+   VERIFICATION
+========================================= */
+
+.mydocs-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.mydocs-status.verified {
+  color: #0a9661;
+  background: #e7f8f0;
+}
+
+.mydocs-status.pending {
+  color: #d28a22;
+  background: #fff5e6;
+}
+
+/* =========================================
+   ACTION BUTTONS
+   VIEW AND DELETE SAME SIZE
+========================================= */
+
+.mydocs-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.mydocs-view-btn,
+.mydocs-delete-btn {
+  width: 90px;
+  height: 38px;
+  min-width: 90px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.mydocs-view-btn {
+  background: #eaf2ff;
+  color: #155eef;
+  border: 1px solid #d5e4ff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mydocs-view-btn:hover {
+  background: #155eef;
+  color: white;
+}
+
+.mydocs-view-btn svg {
+  font-size: 15px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.mydocs-delete-btn {
+  background: #fff0f0;
+  color: #e34d59;
+  border: 1px solid #ffdada;
+}
+
+.mydocs-delete-btn:hover {
+  background: #e34d59;
+  color: white;
+}
+
+.mydocs-delete-btn svg {
+  display: block;
+  font-size: 17px;
+  visibility: visible;
+  opacity: 1;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.mydocs-empty {
+  text-align: center;
+  padding: 55px 15px;
+}
+
+.mydocs-empty-icon {
+  width: 65px;
+  height: 65px;
+  padding: 17px;
+  border-radius: 18px;
+  background: #edf3ff;
+  color: #3984ff;
+  font-size: 29px;
+  margin-bottom: 17px;
+}
+
+.mydocs-empty h5 {
+  color: #102a56;
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.mydocs-empty p {
+  color: #94a0b2;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.mydocs-empty-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #155eef;
+  color: white;
+  padding: 11px 17px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.mydocs-empty-btn:hover {
+  background: #0e48c4;
+  color: white;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.mydocs-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 25px 0 10px;
+  margin-top: 15px;
+  border-top: 1px solid #e5ebf3;
+  color: #9aa7b8;
+  font-size: 10px;
+}
+
+.mydocs-footer span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .mydocs-sidebar {
+    width: 220px;
+  }
+
+  .mydocs-main {
+    margin-left: 220px;
+    padding: 30px 22px;
+  }
+
+  .mydocs-stats {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .mydocs-dashboard {
+    padding-top: 80px;
+  }
+
+  .mydocs-layout {
+    display: block;
+  }
+
+  .mydocs-sidebar {
+    display: none;
+  }
+
+  .mydocs-main {
+    margin-left: 0;
+    padding: 25px 15px;
+  }
+
+  .mydocs-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mydocs-header h2 {
+    font-size: 23px;
+  }
+
+  .mydocs-add-btn {
+    width: 100%;
+  }
+
+  .mydocs-banner {
+    padding: 23px;
+  }
+
+  .mydocs-banner h2 {
+    font-size: 19px;
+  }
+
+  .mydocs-banner-icon {
+    font-size: 60px;
+    padding-right: 5px;
+  }
+
+  .mydocs-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .mydocs-table-card {
+    padding: 17px;
+    overflow-x: auto;
+  }
+
+  .mydocs-search-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mydocs-search {
+    width: 100%;
+  }
+
+  .mydocs-footer {
+    flex-direction: column;
+  }
+
+  .mydocs-actions {
+    gap: 8px;
+  }
+
+  .mydocs-view-btn,
+  .mydocs-delete-btn {
+    width: 80px;
+    min-width: 80px;
+    height: 36px;
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 450px) {
+  .mydocs-banner-icon {
+    display: none;
+  }
+
+  .mydocs-table-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mydocs-stat-card p {
+    font-size: 14px;
+  }
+
+  .mydocs-stat-card h3 {
+    font-size: 27px;
+  }
+}
+/* =========================================
+   MY DOCUMENTS - FONT SIZE & WEIGHT UPDATE
+   SIDEBAR UNCHANGED
+========================================= */
+
+/* Header */
+.mydocs-breadcrumb {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mydocs-header h2 {
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.mydocs-header p {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mydocs-add-btn {
+  font-size: 14px;
+  font-weight: 900;
+}
+
+/* Banner */
+.mydocs-banner span {
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.mydocs-banner h2 {
+  font-size: 27px;
+  font-weight: 900;
+}
+
+.mydocs-banner p {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Statistics */
+.mydocs-stat-card p {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.mydocs-stat-card h3 {
+  font-size: 34px;
+  font-weight: 900;
+}
+
+.mydocs-stat-card small {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Table heading */
+.mydocs-table-header h4 {
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.mydocs-table-header p {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mydocs-refresh-btn {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Search */
+.mydocs-search input {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mydocs-search-row > span {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Table */
+.mydocs-table th {
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.mydocs-table td {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* File information */
+.mydocs-file-info strong {
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.mydocs-file-info small {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Category and date */
+.mydocs-category {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.mydocs-date {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Verification status */
+.mydocs-status {
+  font-size: 12px;
+  font-weight: 900;
+}
+
+/* Action buttons */
+.mydocs-view-btn,
+.mydocs-delete-btn {
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* Empty state */
+.mydocs-empty h5 {
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.mydocs-empty p {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mydocs-empty-btn {
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* Footer */
+.mydocs-footer {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================================
+   RESPONSIVE FONT SIZES
+========================================= */
+
+@media (max-width: 768px) {
+  .mydocs-header h2 {
+    font-size: 27px;
+  }
+
+  .mydocs-header p {
+    font-size: 14px;
+  }
+
+  .mydocs-banner h2 {
+    font-size: 22px;
+  }
+
+  .mydocs-banner p {
+    font-size: 14px;
+  }
+
+  .mydocs-stat-card h3 {
+    font-size: 29px;
+  }
+
+  .mydocs-table th {
+    font-size: 11px;
+  }
+
+  .mydocs-table td {
+    font-size: 13px;
+  }
+
+  .mydocs-file-info strong {
+    font-size: 13px;
+  }
+
+  .mydocs-view-btn,
+  .mydocs-delete-btn {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 450px) {
+  .mydocs-header h2 {
+    font-size: 25px;
+  }
+
+  .mydocs-banner h2 {
+    font-size: 20px;
+  }
+
+  .mydocs-stat-card p {
+    font-size: 14px;
+  }
+
+  .mydocs-stat-card h3 {
+    font-size: 27px;
+  }
+}
+/* VIEW & DELETE BUTTONS - EXACT SAME SIZE */
+
+.mydocs-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.mydocs-actions .mydocs-view-btn,
+.mydocs-actions .mydocs-delete-btn {
+  width: 90px !important;
+  min-width: 90px !important;
+  max-width: 90px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  max-height: 40px !important;
+  flex: 0 0 90px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 8px;
+  line-height: 1 !important;
+}
+
+/* Keep icons aligned */
+.mydocs-view-btn svg,
+.mydocs-delete-btn svg {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .mydocs-actions .mydocs-view-btn,
+  .mydocs-actions .mydocs-delete-btn {
+    width: 80px !important;
+    min-width: 80px !important;
+    max-width: 80px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    flex: 0 0 80px !important;
+  }
+}

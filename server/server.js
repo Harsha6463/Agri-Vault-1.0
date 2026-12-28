@@ -20,11 +20,52 @@ import "./cron.js";
 
 const app = express();
 
-// Middleware
+// ======================================
+// MIDDLEWARE
+// ======================================
+
 app.use(cors());
 app.use(express.json());
 
-// MongoDB Connection
+// ======================================
+// TEMPORARY API REQUEST LOGGING
+// ======================================
+
+app.use((req, res, next) => {
+  console.log(
+    `${req.method} ${req.originalUrl} | Origin: ${
+      req.headers.origin || "unknown"
+    }`
+  );
+
+  next();
+});
+
+// ======================================
+// API ROUTES
+// ======================================
+
+app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/farms", farmRoutes);
+app.use("/api/loans", loanRoutes);
+app.use("/api/investments", investmentRoutes);
+app.use("/api/transactions", transactionRoutes);
+app.use("/api/documents", documentRoutes);
+app.use("/api/admin", adminRoutes);
+app.use("/api/issue", issueRoutes);
+app.use("/api/contactus", contactus);
+
+// ======================================
+// UPLOADED FILES
+// ======================================
+
+app.use("/uploads", express.static("uploads"));
+
+// ======================================
+// MONGODB CONNECTION AND SERVER START
+// ======================================
+
 mongoose
   .connect(process.env.MONGODB_URI)
   .then(() => {
@@ -40,18 +81,3 @@ mongoose
     console.error("MongoDB connection error:", err);
     process.exit(1);
   });
-
-// API Routes
-app.use("/api/auth", authRoutes);
-app.use("/api/users", userRoutes);
-app.use("/api/farms", farmRoutes);
-app.use("/api/loans", loanRoutes);
-app.use("/api/investments", investmentRoutes);
-app.use("/api/transactions", transactionRoutes);
-app.use("/api/documents", documentRoutes);
-app.use("/api/admin", adminRoutes);
-app.use("/api/issue", issueRoutes);
-app.use("/api/contactus", contactus);
-
-// Uploaded files
-app.use("/uploads", express.static("uploads"));

@@ -364,3 +364,13 @@ body {
     font-size: 1rem;
   }
 }
+/* Remove scrollbar from profile popup */
+.popup-menu {
+  overflow-y: auto;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+.popup-menu::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}

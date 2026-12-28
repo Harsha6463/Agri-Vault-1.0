@@ -1,28 +1,29 @@
-import nodemailer from "nodemailer";
+
+import { Resend } from "resend";
 import dotenv from "dotenv";
 
 dotenv.config();
 
-const transporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: process.env.EMAIL_SENDER_USERNAME,
-    pass: process.env.EMAIL_SENDER_PASSWORD,
-  },
-});
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export const sendEmail = async (to, subject, htmlContent) => {
   try {
-    const mailOptions = {
-      from: process.env.EMAIL_SENDER_USERNAME,
-      to,
-      subject,
+    const { data, error } = await resend.emails.send({
+      from: "AgriVault <onboarding@resend.dev>",
+      to: to,
+      subject: subject,
       html: htmlContent,
-    };
+    });
 
-    const info = await transporter.sendMail(mailOptions);
-    console.log(" Email sent successfully:", info.response);
+    if (error) {
+      console.error("Resend email error:", error);
+      return;
+    }
+
+    console.log("Email sent successfully:", data.id);
+    return data;
   } catch (error) {
-    console.error(" Error sending email:", error);
+    console.error("Error sending email:", error);
+    return null;
   }
 };

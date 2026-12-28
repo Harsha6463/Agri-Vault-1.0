@@ -1,8 +1,67 @@
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useCallback } from "react";
 import Navbar from "../../Navbar/Navbar";
 import API from "../../../API";
 import "./Adminlo.css";
+
+// =========================================
+// HELPER FUNCTIONS
+// =========================================
+
+// Normalize loan status
+const getStatus = (status) =>
+  String(status || "Pending").toLowerCase().trim();
+
+// Display status labels
+const getDisplayStatus = (status) => {
+  const normalizedStatus = getStatus(status);
+
+  const statusMap = {
+    pending: "Pending",
+    approved: "Completed",
+    rejected: "Verified",
+    credited: "Credited",
+    completed: "Completed",
+    verified: "Verified",
+  };
+
+  return statusMap[normalizedStatus] || status || "Unknown";
+};
+
+// Normalize statuses for filtering and statistics
+const getStatusCategory = (status) => {
+  const normalizedStatus = getStatus(status);
+
+  if (normalizedStatus === "pending") {
+    return "pending";
+  }
+
+  if (normalizedStatus === "credited") {
+    return "credited";
+  }
+
+  if (["approved", "completed"].includes(normalizedStatus)) {
+    return "completed";
+  }
+
+  if (["rejected", "verified"].includes(normalizedStatus)) {
+    return "verified";
+  }
+
+  return normalizedStatus;
+};
+
+// Format Indian currency
+const formatCurrency = (amount) =>
+  new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(Number(amount) || 0);
+
+// =========================================
+// ADMIN LOANS DASHBOARD
+// =========================================
 
 const AdminLoansDashboard = () => {
   const [loans, setLoans] = useState([]);
@@ -10,12 +69,13 @@ const AdminLoansDashboard = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [activeFilter, setActiveFilter] = useState("All");
 
-  useEffect(() => {
-    fetchLoans();
-  }, []);
+  // =========================================
+  // FETCH LOANS
+  // =========================================
 
-  const fetchLoans = async () => {
+  const fetchLoans = useCallback(async () => {
     setLoading(true);
+
     try {
       const response = await API.get("/admin/loans");
 
@@ -30,60 +90,16 @@ const AdminLoansDashboard = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
-  // Normalize loan status
-  const getStatus = (status) =>
-    String(status || "Pending").toLowerCase().trim();
+  useEffect(() => {
+    fetchLoans();
+  }, [fetchLoans]);
 
-  // Display status labels
-  const getDisplayStatus = (status) => {
-    const normalizedStatus = getStatus(status);
+  // =========================================
+  // DASHBOARD STATISTICS
+  // =========================================
 
-    const statusMap = {
-      pending: "Pending",
-      approved: "Completed",
-      rejected: "Verified",
-      credited: "Credited",
-      completed: "Completed",
-      verified: "Verified",
-    };
-
-    return statusMap[normalizedStatus] || status || "Unknown";
-  };
-
-  // Normalize statuses for filtering and statistics
-  const getStatusCategory = (status) => {
-    const normalizedStatus = getStatus(status);
-
-    if (normalizedStatus === "pending") {
-      return "pending";
-    }
-
-    if (normalizedStatus === "credited") {
-      return "credited";
-    }
-
-    if (["approved", "completed"].includes(normalizedStatus)) {
-      return "completed";
-    }
-
-    if (["rejected", "verified"].includes(normalizedStatus)) {
-      return "verified";
-    }
-
-    return normalizedStatus;
-  };
-
-  // Format Indian currency
-  const formatCurrency = (amount) =>
-    new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 0,
-    }).format(Number(amount) || 0);
-
-  // Dashboard statistics
   const totalLoans = loans.length;
 
   const totalAmount = loans.reduce(
@@ -107,7 +123,10 @@ const AdminLoansDashboard = () => {
     (loan) => getStatusCategory(loan.status) === "verified"
   ).length;
 
-  // Search and filter
+  // =========================================
+  // SEARCH AND FILTER
+  // =========================================
+
   const filteredLoans = useMemo(() => {
     return loans.filter((loan) => {
       const farmName = loan.farm?.name || "";
@@ -123,7 +142,11 @@ const AdminLoansDashboard = () => {
 
       return matchesSearch && matchesFilter;
     });
-  }, [loans, searchTerm, activeFilter, getStatusCategory]);
+  }, [loans, searchTerm, activeFilter]);
+
+  // =========================================
+  // FILTER OPTIONS
+  // =========================================
 
   const filters = [
     { label: "All", count: totalLoans },
@@ -132,6 +155,10 @@ const AdminLoansDashboard = () => {
     { label: "Completed", count: completedLoans },
     { label: "Verified", count: verifiedLoans },
   ];
+
+  // =========================================
+  // UI
+  // =========================================
 
   return (
     <>
@@ -175,7 +202,7 @@ const AdminLoansDashboard = () => {
             </div>
           </div>
 
-          {/* STATISTICS - SIX CARDS */}
+          {/* STATISTICS */}
           <div className="agri-stats-grid">
 
             {/* TOTAL LOANS */}
@@ -260,7 +287,7 @@ const AdminLoansDashboard = () => {
               </div>
             </div>
 
-            {/* VERIFIED LOANS - NEW CARD */}
+            {/* VERIFIED LOANS */}
             <div className="agri-stat-card verified-stat">
               <div className="agri-stat-top">
                 <div>
@@ -300,6 +327,7 @@ const AdminLoansDashboard = () => {
             <div className="agri-loan-toolbar">
               <div className="agri-search-box">
                 <span>⌕</span>
+
                 <input
                   type="text"
                   placeholder="Search farm name or loan ID..."
@@ -334,12 +362,14 @@ const AdminLoansDashboard = () => {
               </div>
             </div>
 
-            {/* TABLE */}
+            {/* LOAN TABLE */}
             {loading ? (
               <div className="agri-loading-state">
                 <div className="agri-loader"></div>
                 <h3>Loading Loan Applications</h3>
-                <p>Please wait while we retrieve the latest loan records.</p>
+                <p>
+                  Please wait while we retrieve the latest loan records.
+                </p>
               </div>
             ) : filteredLoans.length > 0 ? (
               <>
@@ -440,11 +470,13 @@ const AdminLoansDashboard = () => {
                 <div className="agri-empty-icon">
                   {searchTerm ? "🔎" : "🌱"}
                 </div>
+
                 <h3>
                   {searchTerm || activeFilter !== "All"
                     ? "No Matching Loans Found"
                     : "No Loan Applications Yet"}
                 </h3>
+
                 <p>
                   {searchTerm || activeFilter !== "All"
                     ? "Try changing your search term or selecting another status filter."

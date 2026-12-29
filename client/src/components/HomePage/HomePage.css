@@ -162,14 +162,15 @@ body {
 /* ================= HERO ================= */
 
 .hero-section {
-  min-height: 665px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  padding: 75px max(calc((100% - 1310px) / 2), 7%);
-  /* background:
-    linear-gradient(90deg, rgba(5, 28, 29, 0.93) 0%, rgba(6, 42, 35, 0.82) 47%, rgba(5, 33, 39, 0.39) 100%),
-    url("/assets/hero_1.jpg") center/cover no-repeat; */
+  background:
+    radial-gradient(circle at 82% 22%, rgba(64,139,255,0.20), transparent 31%),
+    linear-gradient(
+      90deg,
+      rgba(3,18,39,0.88) 0%,
+      rgba(6,42,75,0.72) 50%,
+      rgba(5,33,60,0.35) 100%
+    ),
+    var(--hero-image) center/cover no-repeat;
 }
 
 .hero-overlay {

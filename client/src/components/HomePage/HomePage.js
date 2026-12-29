@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import {
   FaTractor, FaSeedling, FaHandshake,
@@ -16,6 +17,10 @@ import "./HomePage.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 
+// Centralized public image paths
+const getAssetPath = (fileName) =>
+  `${process.env.PUBLIC_URL || ""}/assets/${fileName}`;
+
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -25,7 +30,13 @@ const Navbar = () => {
     <nav className="custom-navbar">
       <div className="navbar-container">
         <a href="#home" className="custom-navbar-logo" onClick={closeMenu}>
-          <img src="/assets/logo.png" alt="AgriVault Logo" />
+          <img
+            src={getAssetPath("logo.png")}
+            alt="AgriVault Logo"
+            onError={(e) =>
+              console.error("Navbar logo failed:", e.currentTarget.src)
+            }
+          />
         </a>
 
         <button
@@ -234,7 +245,12 @@ const HomePage = () => {
       <Navbar />
 
       {/* HERO SECTION */}
-      <section className="hero-section">
+      <section
+  className="hero-section"
+  style={{
+    "--hero-image": `url("${process.env.PUBLIC_URL}/assets/hero_1.jpg")`,
+  }}
+>
         <div className="hero-overlay"></div>
 
         <div className="hero-content">
@@ -491,7 +507,13 @@ const HomePage = () => {
       {/* ABOUT */}
       <section className="about-section" id="about">
         <div className="about-image">
-          <img src="/assets/hero_5.jpg" alt="Sustainable agriculture" />
+          <img
+            src={getAssetPath("hero_5.jpg")}
+            alt="Sustainable agriculture"
+            onError={(e) =>
+              console.error("About image failed:", e.currentTarget.src)
+            }
+          />
           <div className="about-image-label">
             <FaLeaf />
             <div>
@@ -673,7 +695,13 @@ const HomePage = () => {
         <div className="footer-container">
           <div className="footer-brand">
             <a href="#home" className="footer-logo">
-              <img src="/assets/logo.png" alt="AgriVault" />
+              <img
+                src={getAssetPath("logo.png")}
+                alt="AgriVault"
+                onError={(e) =>
+                  console.error("Footer logo failed:", e.currentTarget.src)
+                }
+              />
             </a>
             <h3>Growing a Smarter Tomorrow.</h3>
             <p>

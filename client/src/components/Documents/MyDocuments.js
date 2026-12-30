@@ -409,7 +409,7 @@ const MyDocuments = () => {
                         <td>
                           <div className="mydocs-actions">
                             <a
-                              href={`http://localhost:3600/${doc.filePath}`}
+                              href={`https://agri-vault-1-0.onrender.com/${doc.filePath}`}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="mydocs-view-btn"

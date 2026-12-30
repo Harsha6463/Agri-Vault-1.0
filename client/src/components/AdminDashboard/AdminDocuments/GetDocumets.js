@@ -10,7 +10,7 @@ import Navbar from "../../Navbar/Navbar";
 import { Toaster, toast } from "sonner";
 import "./GetDocuments.css";
 
-const SERVER_URL = "http://localhost:3600";
+const SERVER_URL = "https://agri-vault-1-0.onrender.com";
 
 const GetDocuments = () => {
   const [documents, setDocuments] = useState([]);

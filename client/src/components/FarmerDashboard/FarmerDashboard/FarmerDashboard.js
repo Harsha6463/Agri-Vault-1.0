@@ -21,6 +21,23 @@ import {
 
 import { FaSeedling, FaLeaf } from "react-icons/fa";
 
+// BACKEND URL FOR LOCAL AND DEPLOYED ENVIRONMENTS
+const SERVER_URL = (
+  process.env.REACT_APP_API_URL ||
+  "https://agri-vault-1-0.onrender.com/api"
+).replace(/\/api\/?$/, "");
+
+// COMMON IMAGE URL FUNCTION
+const getImageUrl = (imagePath) => {
+  if (!imagePath) return "";
+
+  if (imagePath.startsWith("http://") || imagePath.startsWith("https://")) {
+    return imagePath;
+  }
+
+  return `${SERVER_URL}/${imagePath.replace(/^\/+/, "")}`;
+};
+
 const navigationItems = [
   { path: "/farmerDashboard", label: "Dashboard", icon: HiHome },
   { path: "/my-loans", label: "My Loans", icon: HiCash },
@@ -100,21 +117,18 @@ const FarmerDashboard = () => {
     getFarms();
   }, []);
 
-  // FETCH USER PROFILE - SAME API AS NAVBAR
+  // FETCH USER PROFILE
   useEffect(() => {
     const fetchUser = async () => {
       const token = localStorage.getItem("token");
 
       if (token) {
         try {
-          const response = await API.get(
-            "http://localhost:3600/api/users/profile",
-            {
-              headers: {
-                Authorization: `Bearer ${token}`,
-              },
-            }
-          );
+          const response = await API.get("/users/profile", {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          });
 
           setUser(response.data);
         } catch (error) {
@@ -205,7 +219,6 @@ const FarmerDashboard = () => {
 
         setLocationLoading(false);
 
-        // Fetch weather for the detected coordinates
         fetchWeather(latitude, longitude);
 
         // Reverse geocode coordinates to get readable location
@@ -256,19 +269,20 @@ const FarmerDashboard = () => {
   useEffect(() => {
     getCurrentLocation();
   }, [getCurrentLocation]);
+
   // AUTOMATIC WEATHER REFRESH EVERY 15 MINUTES
-useEffect(() => {
-  if (!locationData) return;
+  useEffect(() => {
+    if (!locationData) return;
 
-  const weatherInterval = setInterval(() => {
-    fetchWeather(
-      locationData.latitude,
-      locationData.longitude
-    );
-  }, 15 * 60 * 1000);
+    const weatherInterval = setInterval(() => {
+      fetchWeather(
+        locationData.latitude,
+        locationData.longitude
+      );
+    }, 15 * 60 * 1000);
 
-  return () => clearInterval(weatherInterval);
-}, [locationData, fetchWeather]);
+    return () => clearInterval(weatherInterval);
+  }, [locationData, fetchWeather]);
 
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -436,7 +450,7 @@ useEffect(() => {
                   <img
                     src={
                       user.profilePic
-                        ? `http://localhost:3600/${user.profilePic}`
+                        ? getImageUrl(user.profilePic)
                         : "https://i.imgur.com/8RKXAIV.jpg"
                     }
                     alt="User profile"
@@ -458,7 +472,7 @@ useEffect(() => {
                       <img
                         src={
                           user.profilePic
-                            ? `http://localhost:3600/${user.profilePic}`
+                            ? getImageUrl(user.profilePic)
                             : "https://i.imgur.com/8RKXAIV.jpg"
                         }
                         alt="Profile"
@@ -641,7 +655,6 @@ useEffect(() => {
             </button>
 
           </div>
-
 
           {/* WEATHER CARD */}
           <div className="agri-environment-card agri-weather-card">
@@ -939,8 +952,11 @@ useEffect(() => {
 
                     {farm.images && farm.images.length > 0 ? (
                       <img
-                        src={`http://localhost:3600/${farm.images[0]}`}
+                        src={getImageUrl(farm.images[0])}
                         alt={farm.name || "Farm land"}
+                        onError={(e) => {
+                          e.currentTarget.style.display = "none";
+                        }}
                       />
                     ) : (
                       <div className="agri-farm-placeholder">
@@ -1069,7 +1085,7 @@ useEffect(() => {
         </section>
 
         {/* FOOTER */}
-        <footer  className="agri-dashboard-footer">
+        <footer className="agri-dashboard-footer">
           <span>© 2026 FarmIT. Farmer Dashboard.</span>
           <span>Growing Together 🌱</span>
         </footer>

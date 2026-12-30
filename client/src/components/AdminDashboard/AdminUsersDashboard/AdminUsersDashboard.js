@@ -180,7 +180,7 @@ const AdminUsersDashboard = () => {
       return user.profilePic;
     }
 
-    return `http://localhost:3600/${user.profilePic.replace(/^\/+/, "")}`;
+   return `https://agri-vault-1-0.onrender.com/${user.profilePic.replace(/^\/+/, "")}`;
   };
 
   // Format registration date

@@ -45,14 +45,7 @@ const GetDocuments = () => {
 
   const fetchDocuments = useCallback(async () => {
     try {
-      const response = await API.get(
-        `${SERVER_URL}/api/admin/documents`,
-        {
-          headers: {
-            Authorization: `Bearer ${getToken()}`,
-          },
-        }
-      );
+    const response = await API.get("/admin/documents");
 
       const data = response.data;
 
@@ -290,15 +283,7 @@ const GetDocuments = () => {
     try {
       setVerifyingId(id);
 
-      await API.put(
-        `${SERVER_URL}/api/admin/documents/${id}/verify`,
-        {},
-        {
-          headers: {
-            Authorization: `Bearer ${getToken()}`,
-          },
-        }
-      );
+    await API.put(`/admin/documents/${id}/verify`);
 
       setDocuments((previous) =>
         previous.map((doc) =>

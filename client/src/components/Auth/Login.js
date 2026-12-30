@@ -163,52 +163,61 @@ const Login = () => {
   };
 
   // Send OTP
-  const requestOtp = async () => {
-    const emailError = validateEmail(formData.email);
+  
+// Send OTP
+const requestOtp = async () => {
+  const emailError = validateEmail(formData.email);
 
-    if (emailError) {
-      setErrors((prev) => ({
-        ...prev,
-        email: emailError,
-      }));
+  if (emailError) {
+    setErrors((prev) => ({
+      ...prev,
+      email: emailError,
+    }));
 
-      toast.error(emailError);
-      return;
-    }
+    toast.error(emailError);
+    return;
+  }
 
-    try {
-      setLoading(true);
+  try {
+    setLoading(true);
 
-      await API.post("/auth/send-Otp", {
-        email: formData.email.trim(),
-      });
+    console.log("Sending OTP request...");
 
-      setOtpSent(true);
-      setTimer(60);
-      setOtp(Array(6).fill(""));
+    const response = await API.post("/auth/send-otp", {
+      email: formData.email.trim(),
+    });
 
-      setErrors((prev) => ({
-        ...prev,
-        otp: "",
-      }));
+    console.log("OTP API SUCCESS:", response.data);
 
-      toast.success(
-        "OTP sent successfully! Please check your email."
-      );
+    setOtpSent(true);
+    setTimer(60);
+    setOtp(Array(6).fill(""));
 
-      setTimeout(() => {
-        otpRefs.current[0]?.focus();
-      }, 100);
+    setErrors((prev) => ({
+      ...prev,
+      otp: "",
+    }));
 
-    } catch (err) {
-      toast.error(
-        err.response?.data?.message ||
-        "Unable to send OTP. Please try again."
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
+    toast.success(
+      response.data.message || "OTP sent successfully!"
+    );
+
+    setTimeout(() => {
+      otpRefs.current[0]?.focus();
+    }, 100);
+
+  } catch (err) {
+    console.error("OTP API ERROR:", err.response?.data || err.message);
+
+    toast.error(
+      err.response?.data?.message ||
+      "Unable to send OTP. Please try again."
+    );
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   // Login submit - supports button click and Enter key
   const handleSubmit = async (e) => {
@@ -225,10 +234,9 @@ const Login = () => {
 
       if (isOtpLogin) {
         const response = await API.post("/auth/login", {
-          email: formData.email.trim(),
-          otp: otp.join(""),
-        });
-
+  email: formData.email.trim(),
+  otp: otp.join(""),
+});
         data = response.data;
 
       } else {

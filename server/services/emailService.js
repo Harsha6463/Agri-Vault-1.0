@@ -1,29 +1,39 @@
-import { Resend } from "resend";
 
-if (!process.env.RESEND_API_KEY) {
-  throw new Error("RESEND_API_KEY is missing in .env");
-}
+import nodemailer from "nodemailer";
+import dotenv from "dotenv";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+dotenv.config();
+
+const transporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+    user: process.env.EMAIL_SENDER_USERNAME,
+    pass: process.env.EMAIL_SENDER_PASSWORD?.replace(/\s/g, ""),
+  },
+});
 
 export const sendEmail = async (to, subject, htmlContent) => {
   try {
-    const { data, error } = await resend.emails.send({
-      from: "AgriVault <onboarding@resend.dev>",
+    console.log("EMAIL FUNCTION CALLED");
+    console.log("Recipient:", to);
+
+    await transporter.verify();
+    console.log("GMAIL SMTP CONNECTED");
+
+    const info = await transporter.sendMail({
+      from: process.env.EMAIL_SENDER_USERNAME,
       to,
       subject,
       html: htmlContent,
     });
 
-    if (error) {
-      console.error("Resend email error:", error);
-      return null;
-    }
+    console.log("EMAIL SENT:", info.response);
+    console.log("MESSAGE ID:", info.messageId);
 
-    console.log("Email sent successfully:", data.id);
-    return data;
+    return info;
   } catch (error) {
-    console.error("Error sending email:", error);
+    console.error("EMAIL ERROR:", error.message);
+    console.error("ERROR CODE:", error.code);
     return null;
   }
 };

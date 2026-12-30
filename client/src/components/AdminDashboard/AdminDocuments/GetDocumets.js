@@ -1,3 +1,4 @@
+
 import React, {
   useEffect,
   useState,
@@ -19,6 +20,9 @@ const GetDocuments = () => {
   const [openMenuId, setOpenMenuId] = useState(null);
   const [selectedDocument, setSelectedDocument] = useState(null);
   const [notificationOpen, setNotificationOpen] = useState(false);
+
+  // STATUS FILTER
+  const [statusFilter, setStatusFilter] = useState("all");
 
   const menuRef = useRef(null);
   const notificationRef = useRef(null);
@@ -45,7 +49,7 @@ const GetDocuments = () => {
 
   const fetchDocuments = useCallback(async () => {
     try {
-    const response = await API.get("/admin/documents");
+      const response = await API.get("/admin/documents");
 
       const data = response.data;
 
@@ -157,6 +161,16 @@ const GetDocuments = () => {
       new Date().toDateString()
     );
   }).length;
+
+  // =========================================
+  // FILTER DOCUMENTS BY STATUS
+  // =========================================
+
+  const filteredDocuments = documents.filter((doc) => {
+    if (statusFilter === "all") return true;
+
+    return getStatus(doc) === statusFilter;
+  });
 
   // =========================================
   // NEW DOCUMENT NOTIFICATIONS
@@ -283,7 +297,7 @@ const GetDocuments = () => {
     try {
       setVerifyingId(id);
 
-    await API.put(`/admin/documents/${id}/verify`);
+      await API.put(`/admin/documents/${id}/verify`);
 
       setDocuments((previous) =>
         previous.map((doc) =>
@@ -375,7 +389,8 @@ const GetDocuments = () => {
 
       toast.success("Download started successfully!", {
         id: toastId,
-        description: doc.title || "Your document is downloading.",
+        description:
+          doc.title || "Your document is downloading.",
         duration: 3000,
       });
 
@@ -451,10 +466,7 @@ const GetDocuments = () => {
             d="M9 2H29L42 15V52H9Z"
             fill="#F04444"
           />
-          <path
-            d="M29 2V15H42"
-            fill="#FF9999"
-          />
+          <path d="M29 2V15H42" fill="#FF9999" />
           <text
             x="25"
             y="37"
@@ -480,12 +492,7 @@ const GetDocuments = () => {
             rx="7"
             fill="#287FE0"
           />
-          <circle
-            cx="17"
-            cy="17"
-            r="4"
-            fill="white"
-          />
+          <circle cx="17" cy="17" r="4" fill="white" />
           <path
             d="M8 37L20 25L27 31L33 23L41 32"
             stroke="white"
@@ -505,10 +512,7 @@ const GetDocuments = () => {
             d="M8 2H29L42 15V52H8Z"
             fill="#2874C7"
           />
-          <path
-            d="M29 2V15H42"
-            fill="#8BBDF2"
-          />
+          <path d="M29 2V15H42" fill="#8BBDF2" />
           <text
             x="25"
             y="37"
@@ -530,10 +534,7 @@ const GetDocuments = () => {
             d="M8 2H29L42 15V52H8Z"
             fill="#18864B"
           />
-          <path
-            d="M29 2V15H42"
-            fill="#83C99E"
-          />
+          <path d="M29 2V15H42" fill="#83C99E" />
           <text
             x="25"
             y="37"
@@ -666,9 +667,7 @@ const GetDocuments = () => {
 
       <main className="av-reference-container">
 
-        {/* =================================
-            HERO BANNER
-        ================================= */}
+        {/* HERO BANNER */}
 
         <section className="av-reference-hero">
           <div className="av-reference-hero-content">
@@ -734,8 +733,6 @@ const GetDocuments = () => {
                 </span>
               )}
             </button>
-
-            {/* NOTIFICATION POPUP */}
 
             {notificationOpen && (
               <div className="av-reference-notification-panel">
@@ -872,9 +869,7 @@ const GetDocuments = () => {
           </svg>
         </section>
 
-        {/* =================================
-            STATISTICS
-        ================================= */}
+        {/* STATISTICS */}
 
         <section className="av-reference-stats">
           <div className="av-reference-stat green-stat">
@@ -936,9 +931,7 @@ const GetDocuments = () => {
           </div>
         </section>
 
-        {/* =================================
-            DOCUMENT SECTION HEADING
-        ================================= */}
+        {/* DOCUMENT SECTION HEADING */}
 
         <div className="av-reference-section-heading">
           <div>
@@ -947,27 +940,69 @@ const GetDocuments = () => {
           </div>
 
           <span className="av-reference-document-count">
-            {totalDocuments} Documents
+            {filteredDocuments.length} Documents
           </span>
         </div>
 
-        {/* =================================
-            DOCUMENT CARDS
-        ================================= */}
+        {/* STATUS FILTER */}
+
+        <div className="av-reference-status-filter">
+          <button
+            type="button"
+            className={statusFilter === "all" ? "active" : ""}
+            onClick={() => setStatusFilter("all")}
+          >
+            All ({totalDocuments})
+          </button>
+
+          <button
+            type="button"
+            className={statusFilter === "pending" ? "active" : ""}
+            onClick={() => setStatusFilter("pending")}
+          >
+            Pending ({pendingDocuments})
+          </button>
+
+          <button
+            type="button"
+            className={statusFilter === "verified" ? "active" : ""}
+            onClick={() => setStatusFilter("verified")}
+          >
+            Verified ({verifiedDocuments})
+          </button>
+
+          <button
+            type="button"
+            className={statusFilter === "rejected" ? "active" : ""}
+            onClick={() => setStatusFilter("rejected")}
+          >
+            Rejected ({rejectedDocuments})
+          </button>
+        </div>
+
+        {/* DOCUMENT CARDS */}
 
         <section className="av-reference-document-grid">
           {loading ? (
             <div className="av-reference-message">
               Loading documents...
             </div>
-          ) : documents.length === 0 ? (
+          ) : filteredDocuments.length === 0 ? (
             <div className="av-reference-message">
               <span>📁</span>
-              <h3>No documents available</h3>
-              <p>Uploaded farmer documents will appear here.</p>
+              <h3>
+                {statusFilter === "all"
+                  ? "No documents available"
+                  : `No ${statusFilter} documents`}
+              </h3>
+              <p>
+                {statusFilter === "all"
+                  ? "Uploaded farmer documents will appear here."
+                  : `There are no ${statusFilter} documents available.`}
+              </p>
             </div>
           ) : (
-            documents.map((doc) => {
+            filteredDocuments.map((doc) => {
               const fileName = doc.title || "Document";
               const fileType = getFileType(doc);
               const status = getStatus(doc);
@@ -985,8 +1020,6 @@ const GetDocuments = () => {
                     >
                       <FileIcon type={fileType} />
                     </div>
-
-                    {/* THREE DOT MENU */}
 
                     <div
                       className="av-reference-menu-wrapper"
@@ -1121,9 +1154,7 @@ const GetDocuments = () => {
           )}
         </section>
 
-        {/* =================================
-            REJECTED DOCUMENT INFORMATION
-        ================================= */}
+        {/* REJECTED DOCUMENT INFORMATION */}
 
         {rejectedDocuments > 0 && (
           <p className="av-reference-rejected-note">
@@ -1132,9 +1163,7 @@ const GetDocuments = () => {
         )}
       </main>
 
-      {/* =========================================
-          AGRIVAULT INFORMATION FOOTER
-      ========================================= */}
+      {/* AGRIVAULT INFORMATION FOOTER */}
 
       <footer className="av-custom-footer">
         <div className="av-custom-footer-container">
@@ -1266,9 +1295,7 @@ const GetDocuments = () => {
         </div>
       </footer>
 
-      {/* =================================
-          DOCUMENT DETAILS MODAL
-      ================================= */}
+      {/* DOCUMENT DETAILS MODAL */}
 
       {selectedDocument && (
         <div

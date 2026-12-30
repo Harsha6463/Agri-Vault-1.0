@@ -1527,3 +1527,47 @@
     font-size: 12px;
   }
 }
+
+.av-reference-status-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 22px;
+}
+
+.av-reference-status-filter button {
+  border: 1px solid #dce8df;
+  background: #ffffff;
+  color: #425448;
+  padding: 9px 18px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.av-reference-status-filter button:hover {
+  background: #edf7ef;
+  border-color: #16804b;
+  color: #16804b;
+}
+
+.av-reference-status-filter button.active {
+  background: #16804b;
+  border-color: #16804b;
+  color: #ffffff;
+}
+
+@media (max-width: 480px) {
+  .av-reference-status-filter {
+    gap: 7px;
+  }
+
+  .av-reference-status-filter button {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}

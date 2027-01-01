@@ -1000,3 +1000,295 @@
     flex-wrap: wrap;
   }
 }
+
+/* ==========================================
+   CUSTOM DELETE CONFIRMATION MODAL
+========================================== */
+
+.av-delete-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(5, 20, 13, 0.68);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+
+  animation: avDeleteFadeIn 0.2s ease;
+}
+
+/* MODAL CONTAINER */
+
+.av-delete-modal {
+  position: relative;
+
+  width: 100%;
+  max-width: 440px;
+
+  padding: 38px 32px 30px;
+
+  background: #ffffff;
+
+  border: 1px solid #e7eee9;
+  border-radius: 22px;
+
+  text-align: center;
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.22);
+
+  animation: avDeleteAppear 0.3s ease;
+}
+
+/* ICON */
+
+.av-delete-icon {
+  width: 78px;
+  height: 78px;
+
+  margin: 0 auto 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #fff0ee;
+
+  color: #dc3545;
+
+  border: 8px solid #fff7f6;
+  border-radius: 50%;
+
+  font-size: 32px;
+}
+
+/* HEADING */
+
+.av-delete-modal h2 {
+  margin: 0 0 12px;
+
+  color: #123d2a;
+
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+/* DESCRIPTION */
+
+.av-delete-modal p {
+  margin: 0 auto 16px;
+
+  max-width: 340px;
+
+  color: #64748b;
+
+  font-size: 15px;
+  font-weight: 500;
+
+  line-height: 1.7;
+}
+
+.av-delete-modal p strong {
+  color: #153d2b;
+  font-weight: 800;
+}
+
+/* WARNING MESSAGE */
+
+.av-delete-warning {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  margin: 0 auto 28px;
+
+  padding: 11px 13px;
+
+  background: #fff5f4;
+
+  border: 1px solid #ffe0dc;
+  border-radius: 9px;
+
+  color: #d63333;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.av-delete-warning svg {
+  flex-shrink: 0;
+  font-size: 16px;
+}
+
+/* BUTTON CONTAINER */
+
+.av-delete-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 13px;
+}
+
+/* COMMON BUTTON STYLE */
+
+.av-delete-modal-actions button {
+  flex: 1;
+
+  min-height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  padding: 12px 16px;
+
+  border: none;
+  border-radius: 10px;
+
+  font-family: inherit;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* CANCEL BUTTON */
+
+.av-delete-cancel {
+  background: #edf3ef;
+
+  color: #315b43;
+
+  border: 1px solid #dce9df !important;
+}
+
+.av-delete-cancel:hover:not(:disabled) {
+  background: #dcebe1;
+
+  transform: translateY(-2px);
+}
+
+/* CONFIRM DELETE BUTTON */
+
+.av-delete-confirm {
+  background: #dc3545;
+
+  color: #ffffff;
+
+  box-shadow: 0 5px 14px rgba(220, 53, 69, 0.18);
+}
+
+.av-delete-confirm:hover:not(:disabled) {
+  background: #bd2636;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 18px rgba(220, 53, 69, 0.25);
+}
+
+.av-delete-confirm svg {
+  font-size: 17px;
+}
+
+/* DISABLED BUTTON */
+
+.av-delete-modal-actions button:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+/* DELETE LOADING SPINNER */
+
+.av-delete-spinner {
+  width: 16px;
+  height: 16px;
+
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+
+  border-radius: 50%;
+
+  animation: avDeleteSpin 0.7s linear infinite;
+}
+
+/* ANIMATIONS */
+
+@keyframes avDeleteFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes avDeleteAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes avDeleteSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 480px) {
+  .av-delete-modal {
+    max-width: 100%;
+
+    padding: 30px 20px 24px;
+
+    border-radius: 18px;
+  }
+
+  .av-delete-modal h2 {
+    font-size: 22px;
+  }
+
+  .av-delete-modal p {
+    font-size: 14px;
+  }
+
+  .av-delete-modal-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .av-delete-modal-actions button {
+    width: 100%;
+    flex: auto;
+  }
+}

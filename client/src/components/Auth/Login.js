@@ -730,7 +730,7 @@ const requestOtp = async () => {
                 type="button"
                 className="login-mode-toggle"
                 onClick={toggleLoginMode}
-              >
+              > 
                 {isOtpLogin
                   ? "Prefer using a password? Sign in with password"
                   : "Prefer a password-free login? Sign in with OTP"}

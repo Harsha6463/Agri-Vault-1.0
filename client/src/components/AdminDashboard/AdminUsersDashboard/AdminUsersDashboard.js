@@ -1,5 +1,11 @@
 
-import React, { useEffect, useMemo, useState, useCallback } from "react";
+import React, {
+  useEffect,
+  useMemo,
+  useState,
+  useCallback
+} from "react";
+
 import Navbar from "../../Navbar/Navbar";
 import API from "../../../API";
 import { Toaster, toast } from "sonner";
@@ -20,7 +26,8 @@ import {
   FiFilter,
   FiSliders,
   FiUser,
-  FiXCircle
+  FiXCircle,
+  FiAlertTriangle
 } from "react-icons/fi";
 
 const AdminUsersDashboard = () => {
@@ -32,6 +39,10 @@ const AdminUsersDashboard = () => {
   const [processingId, setProcessingId] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
 
+  // Custom delete confirmation modal states
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [selectedUser, setSelectedUser] = useState(null);
+
   // Fetch users
   const fetchUsers = useCallback(async (showLoader = true) => {
     if (showLoader) {
@@ -42,10 +53,15 @@ const AdminUsersDashboard = () => {
 
     try {
       const response = await API.get("/admin/users");
-      setUsers(Array.isArray(response.data) ? response.data : []);
+
+      setUsers(
+        Array.isArray(response.data) ? response.data : []
+      );
+
     } catch (error) {
       console.error("Error fetching users:", error);
       toast.error("Failed to fetch users");
+
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -72,21 +88,35 @@ const AdminUsersDashboard = () => {
       );
 
       toast.success("User verified successfully!");
+
     } catch (error) {
       console.error("Error verifying user:", error);
       toast.error("Failed to verify user");
+
     } finally {
       setProcessingId(null);
     }
   };
 
-  // Delete user
-  const deleteUser = async (userId) => {
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this user? This action cannot be undone."
-    );
+  // Open custom delete confirmation modal
+  const deleteUser = (user) => {
+    setSelectedUser(user);
+    setShowDeleteModal(true);
+  };
 
-    if (!confirmed) return;
+  // Close custom delete confirmation modal
+  const closeDeleteModal = () => {
+    if (processingId) return;
+
+    setShowDeleteModal(false);
+    setSelectedUser(null);
+  };
+
+  // Confirm and delete user
+  const confirmDeleteUser = async () => {
+    if (!selectedUser || processingId) return;
+
+    const userId = selectedUser._id;
 
     setProcessingId(userId);
 
@@ -98,30 +128,67 @@ const AdminUsersDashboard = () => {
       );
 
       toast.success("User deleted successfully!");
+
+      setShowDeleteModal(false);
+      setSelectedUser(null);
+
     } catch (error) {
       console.error("Error deleting user:", error);
       toast.error("Failed to delete user");
+
     } finally {
       setProcessingId(null);
     }
   };
 
+  // Close modal using Escape key
+  useEffect(() => {
+    if (!showDeleteModal) return;
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape" && !processingId) {
+        setShowDeleteModal(false);
+        setSelectedUser(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, [showDeleteModal, processingId]);
+
   // Dashboard statistics
   const stats = useMemo(() => {
     const total = users.length;
-    const verified = users.filter((user) => user.isVerified).length;
+
+    const verified = users.filter(
+      (user) => user.isVerified
+    ).length;
+
     const pending = total - verified;
 
     const recent = users.filter((user) => {
       const created = new Date(user.createdAt);
+
       const days =
         (Date.now() - created.getTime()) /
         (1000 * 60 * 60 * 24);
 
-      return !Number.isNaN(days) && days >= 0 && days <= 7;
+      return (
+        !Number.isNaN(days) &&
+        days >= 0 &&
+        days <= 7
+      );
     }).length;
 
-    return { total, verified, pending, recent };
+    return {
+      total,
+      verified,
+      pending,
+      recent
+    };
   }, [users]);
 
   // Search, filter and sort users
@@ -144,14 +211,22 @@ const AdminUsersDashboard = () => {
     }
 
     if (statusFilter === "verified") {
-      result = result.filter((user) => user.isVerified);
+      result = result.filter(
+        (user) => user.isVerified
+      );
+
     } else if (statusFilter === "pending") {
-      result = result.filter((user) => !user.isVerified);
+      result = result.filter(
+        (user) => !user.isVerified
+      );
     }
 
     result.sort((a, b) => {
-      const dateA = new Date(a.createdAt).getTime() || 0;
-      const dateB = new Date(b.createdAt).getTime() || 0;
+      const dateA =
+        new Date(a.createdAt).getTime() || 0;
+
+      const dateB =
+        new Date(b.createdAt).getTime() || 0;
 
       return sortOrder === "newest"
         ? dateB - dateA
@@ -159,6 +234,7 @@ const AdminUsersDashboard = () => {
     });
 
     return result;
+
   }, [users, search, statusFilter, sortOrder]);
 
   // User name
@@ -180,12 +256,18 @@ const AdminUsersDashboard = () => {
       return user.profilePic;
     }
 
-   return `https://agri-vault-1-0.onrender.com/${user.profilePic.replace(/^\/+/, "")}`;
+    return `https://agri-vault-1-0.onrender.com/${user.profilePic.replace(
+      /^\/+/,
+      ""
+    )}`;
   };
 
   // Format registration date
   const formatDate = (date) => {
-    if (!date || Number.isNaN(new Date(date).getTime())) {
+    if (
+      !date ||
+      Number.isNaN(new Date(date).getTime())
+    ) {
       return "Date unavailable";
     }
 
@@ -205,6 +287,7 @@ const AdminUsersDashboard = () => {
 
   return (
     <>
+      {/* SONNER NOTIFICATIONS */}
       <Toaster
         position="top-right"
         richColors
@@ -212,6 +295,7 @@ const AdminUsersDashboard = () => {
         expand={false}
       />
 
+      {/* NAVBAR */}
       <Navbar UserType="admin" />
 
       <main className="av-users-page">
@@ -237,8 +321,13 @@ const AdminUsersDashboard = () => {
             onClick={() => fetchUsers(false)}
             disabled={refreshing || loading}
           >
-            <FiRefreshCw className={refreshing ? "av-spin" : ""} />
-            {refreshing ? "Refreshing..." : "Refresh Users"}
+            <FiRefreshCw
+              className={refreshing ? "av-spin" : ""}
+            />
+
+            {refreshing
+              ? "Refreshing..."
+              : "Refresh Users"}
           </button>
         </section>
 
@@ -297,6 +386,7 @@ const AdminUsersDashboard = () => {
 
         {/* VERIFICATION OVERVIEW */}
         <section className="av-verification-panel">
+
           <div className="av-verification-top">
             <div>
               <h3>Verification Overview</h3>
@@ -308,7 +398,8 @@ const AdminUsersDashboard = () => {
                 ? Math.round(
                     (stats.verified / stats.total) * 100
                   )
-                : 0}%
+                : 0}
+              %
             </strong>
           </div>
 
@@ -336,10 +427,12 @@ const AdminUsersDashboard = () => {
               {stats.pending} Pending
             </span>
           </div>
+
         </section>
 
         {/* REGISTERED USERS AND FILTERS */}
         <section className="av-users-toolbar">
+
           <div className="av-toolbar-heading">
             <div>
               <h2>Registered Users</h2>
@@ -361,7 +454,9 @@ const AdminUsersDashboard = () => {
                 type="text"
                 placeholder="Search name or email..."
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) =>
+                  setSearch(e.target.value)
+                }
               />
 
               {search && (
@@ -419,14 +514,21 @@ const AdminUsersDashboard = () => {
 
         {/* USER CARDS */}
         {loading ? (
+
           <div className="av-users-loading">
             <div className="av-loader"></div>
+
             <h3>Loading users...</h3>
-            <p>Fetching AgriVault account information</p>
+
+            <p>
+              Fetching AgriVault account information
+            </p>
           </div>
+
         ) : filteredUsers.length > 0 ? (
 
           <section className="av-users-grid">
+
             {filteredUsers.map((user) => {
               const profileImage = getProfileImage(user);
 
@@ -438,6 +540,7 @@ const AdminUsersDashboard = () => {
 
                   {/* CARD TOP */}
                   <div className="av-user-card-top">
+
                     <div className="av-user-avatar">
 
                       {profileImage && (
@@ -445,7 +548,8 @@ const AdminUsersDashboard = () => {
                           src={profileImage}
                           alt={getUserName(user)}
                           onError={(e) => {
-                            e.currentTarget.style.display = "none";
+                            e.currentTarget.style.display =
+                              "none";
 
                             const fallback =
                               e.currentTarget.nextSibling;
@@ -460,11 +564,14 @@ const AdminUsersDashboard = () => {
                       <span
                         className="av-avatar-fallback"
                         style={{
-                          display: profileImage ? "none" : "flex"
+                          display: profileImage
+                            ? "none"
+                            : "flex"
                         }}
                       >
                         {getInitials(user)}
                       </span>
+
                     </div>
 
                     <span
@@ -486,14 +593,17 @@ const AdminUsersDashboard = () => {
                         </>
                       )}
                     </span>
+
                   </div>
 
                   {/* USER INFORMATION */}
                   <div className="av-user-information">
+
                     <h3>{getUserName(user)}</h3>
 
                     <div className="av-user-email">
                       <FiMail />
+
                       <span>
                         {user.email || "Email unavailable"}
                       </span>
@@ -501,16 +611,19 @@ const AdminUsersDashboard = () => {
 
                     <div className="av-user-date">
                       <FiCalendar />
+
                       <span>
                         Joined {formatDate(user.createdAt)}
                       </span>
                     </div>
+
                   </div>
 
                   <div className="av-user-card-divider"></div>
 
                   {/* CARD FOOTER */}
                   <div className="av-user-card-footer">
+
                     <div className="av-user-account-type">
                       <FiUser />
                       <span>Platform User</span>
@@ -518,11 +631,16 @@ const AdminUsersDashboard = () => {
 
                     <div className="av-user-actions">
 
+                      {/* VERIFY BUTTON */}
                       {!user.isVerified && (
                         <button
                           className="av-verify-btn"
-                          onClick={() => verifyUser(user._id)}
-                          disabled={processingId === user._id}
+                          onClick={() =>
+                            verifyUser(user._id)
+                          }
+                          disabled={
+                            processingId === user._id
+                          }
                           title="Verify user"
                         >
                           <FiCheckCircle />
@@ -533,10 +651,13 @@ const AdminUsersDashboard = () => {
                         </button>
                       )}
 
+                      {/* DELETE BUTTON */}
                       <button
                         className="av-delete-btn"
-                        onClick={() => deleteUser(user._id)}
-                        disabled={processingId === user._id}
+                        onClick={() => deleteUser(user)}
+                        disabled={
+                          processingId === user._id
+                        }
                         title="Delete user"
                         aria-label="Delete user"
                       >
@@ -545,17 +666,20 @@ const AdminUsersDashboard = () => {
                       </button>
 
                     </div>
+
                   </div>
 
                 </article>
               );
             })}
+
           </section>
 
         ) : (
 
           /* EMPTY STATE */
           <div className="av-users-empty">
+
             <div className="av-empty-icon">
               <FiUsers />
             </div>
@@ -571,18 +695,115 @@ const AdminUsersDashboard = () => {
             <button onClick={clearFilters}>
               Clear Filters
             </button>
+
           </div>
         )}
 
         {/* FOOTER */}
         {!loading && users.length > 0 && (
           <div className="av-users-footer">
-            Showing <strong>{filteredUsers.length}</strong> of{" "}
-            <strong>{users.length}</strong> registered users
+            Showing <strong>{filteredUsers.length}</strong>{" "}
+            of <strong>{users.length}</strong> registered users
           </div>
         )}
 
       </main>
+
+      {/* ==================================
+          CUSTOM DELETE CONFIRMATION MODAL
+      ================================== */}
+
+      {showDeleteModal && selectedUser && (
+
+        <div
+          className="av-delete-overlay"
+          onClick={(e) => {
+            if (
+              e.target === e.currentTarget &&
+              !processingId
+            ) {
+              closeDeleteModal();
+            }
+          }}
+        >
+
+          <div
+            className="av-delete-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="av-delete-title"
+          >
+
+            {/* DELETE ICON */}
+            <div className="av-delete-icon">
+              <FiAlertTriangle />
+            </div>
+
+            {/* HEADING */}
+            <h2 id="av-delete-title">
+              Delete User?
+            </h2>
+
+            {/* DESCRIPTION */}
+            <p>
+              Are you sure you want to delete
+              <strong>
+                {" "}{getUserName(selectedUser)}{" "}
+              </strong>
+              from your platform?
+            </p>
+
+            {/* WARNING */}
+            <div className="av-delete-warning">
+              <FiAlertTriangle />
+
+              <span>
+                This action cannot be undone.
+              </span>
+            </div>
+
+            {/* MODAL BUTTONS */}
+            <div className="av-delete-modal-actions">
+
+              {/* CANCEL */}
+              <button
+                type="button"
+                className="av-delete-cancel"
+                disabled={processingId === selectedUser._id}
+                onClick={closeDeleteModal}
+              >
+                Cancel
+              </button>
+
+              {/* CONFIRM DELETE */}
+              <button
+                type="button"
+                className="av-delete-confirm"
+                disabled={processingId === selectedUser._id}
+                onClick={confirmDeleteUser}
+              >
+
+                {processingId === selectedUser._id ? (
+                  <>
+                    <span className="av-delete-spinner"></span>
+                    Deleting...
+                  </>
+                ) : (
+                  <>
+                    <FiTrash2 />
+                    Yes, Delete
+                  </>
+                )}
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+      )}
+
     </>
   );
 };
